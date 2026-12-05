@@ -1,11 +1,34 @@
 // 에이전트 LLM 워커: Qwen3.5-0.8B를 브라우저에서 실행하고, 질의 명세의 빈칸을 도구 호출로 채운다.
-import { AutoTokenizer, AutoModelForCausalLM, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
+import { AutoTokenizer, AutoModelForCausalLM, env } from '../../vendor/tjs/transformers.min.js';
 import { toolsFor, messagesFor, parse, clean } from './llm-core.js';
 
 const BASE = new URL('../../', import.meta.url).href;
 const MODEL_ID = 'onnx-community/Qwen3.5-0.8B-Text-ONNX';
 env.backends.onnx.wasm.wasmPaths = BASE + 'vendor/tjs/';
-env.allowLocalModels = false;
+// 모델은 저장소의 models/ 폴더에서만 읽는다 (외부 다운로드 없음).
+// GitHub 100MB 한도 때문에 큰 파일은 <파일>.parts.json 매니페스트와 조각 파일(.part0, .part1, ...)로 나눠 저장하고, 여기서 이어 붙인다.
+env.allowLocalModels = true;
+env.allowRemoteModels = false;
+env.localModelPath = BASE + 'models/';
+const plainFetch = env.fetch || fetch;
+env.fetch = async (url, init) => {
+  const u = String(url);
+  if (/\.onnx(_data)?(\?|$)/.test(u)) {
+    const m = await plainFetch(u.split('?')[0] + '.parts.json', init);
+    if (m.ok) {
+      const man = await m.json();
+      const bufs = [];
+      for (const p of man.parts) {
+        const r = await plainFetch(new URL(p.file, u).href, init);
+        if (!r.ok) throw new Error('모델 조각을 읽지 못했습니다: ' + p.file);
+        bufs.push(await r.arrayBuffer());
+      }
+      const blob = new Blob(bufs);
+      return new Response(blob, { status: 200, headers: { 'content-type': 'application/octet-stream', 'content-length': String(blob.size) } });
+    }
+  }
+  return plainFetch(url, init);
+};
 
 let tok = null, model = null, eos = [];
 
@@ -19,7 +42,6 @@ async function pickDevice() {
 
 async function init(opt) {
   const t0 = performance.now();
-  if (opt.host) { env.remoteHost = opt.host; env.remotePathTemplate = '{model}/'; }
   const pick = opt.device ? { device: opt.device, dtype: opt.dtype } : await pickDevice();
   const files = {};
   const progress_callback = p => {
