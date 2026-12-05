@@ -1,9 +1,9 @@
 // 클라우드 LLM 해석기 (상한 조건): 규칙이 못 채운 빈칸(dataset·group_by·metric)을 Claude가 채운다.
-// 인증: ANTHROPIC_API_KEY 또는 `ant auth login`. 모델: CLOUD_MODEL (기본 claude-opus-5-5).
+// 인증: ANTHROPIC_API_KEY 또는 `ant auth login`. 모델: CLOUD_MODEL (기본 claude-sonnet-5-5).
 import Anthropic from '@anthropic-ai/sdk';
 import { SYS, toolsFor, clean } from '../../js/agent/llm-core.js';
 
-export const MODEL = process.env.CLOUD_MODEL || 'claude-opus-5-5';
+export const MODEL = process.env.CLOUD_MODEL || 'claude-sonnet-5-5';
 let client = null;
 
 function toolFor(need) {
