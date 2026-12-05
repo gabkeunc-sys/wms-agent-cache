@@ -5,7 +5,7 @@
  "cloud": true,
  "cloudModel": "claude:claude-sonnet-5-5",
  "cloudFill": false,
- "local": false,
+ "local": true,
  "days": {
   "7": {
    "conds": {
@@ -452,27 +452,115 @@
      ],
      "cacheEntries": 66
     },
-    "UB": {
+    "B3": {
      "summary": {
       "all": {
        "n": 600,
        "answered": 600,
        "held": 0,
-       "correct": 465,
-       "wrong": 135,
-       "acc": 0.775,
+       "correct": 349,
+       "wrong": 251,
+       "acc": 0.5816666666666667,
        "ans_rate": 1,
-       "prec": 0.775
+       "prec": 0.5816666666666667
       },
       "need": {
        "n": 379,
        "answered": 379,
        "held": 0,
-       "correct": 258,
-       "wrong": 121,
-       "acc": 0.6807387862796834,
+       "correct": 142,
+       "wrong": 237,
+       "acc": 0.37467018469656993,
        "ans_rate": 1,
-       "prec": 0.6807387862796834
+       "prec": 0.37467018469656993
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 132,
+       "wrong": 18,
+       "acc": 0.88,
+       "ans_rate": 1,
+       "prec": 0.88
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 69,
+       "wrong": 131,
+       "acc": 0.345,
+       "ans_rate": 1,
+       "prec": 0.345
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 78,
+       "wrong": 72,
+       "acc": 0.52,
+       "ans_rate": 1,
+       "prec": 0.52
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 70,
+       "wrong": 30,
+       "acc": 0.7,
+       "ans_rate": 1,
+       "prec": 0.7
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 29,
+       "wrong": 21,
+       "acc": 0.58,
+       "ans_rate": 1,
+       "prec": 0.58
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 41,
+       "wrong": 9,
+       "acc": 0.82,
+       "ans_rate": 1,
+       "prec": 0.82
+      }
+     },
+     "ci95": [
+      0.5383333333333333,
+      0.625
+     ]
+    },
+    "P2L": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 367,
+       "wrong": 233,
+       "acc": 0.6116666666666667,
+       "ans_rate": 1,
+       "prec": 0.6116666666666667
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 160,
+       "wrong": 219,
+       "acc": 0.42216358839050133,
+       "ans_rate": 1,
+       "prec": 0.42216358839050133
       },
       "S1": {
        "n": 150,
@@ -483,6 +571,95 @@
        "acc": 0.9533333333333334,
        "ans_rate": 1,
        "prec": 0.9533333333333334
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 69,
+       "wrong": 131,
+       "acc": 0.345,
+       "ans_rate": 1,
+       "prec": 0.345
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 78,
+       "wrong": 72,
+       "acc": 0.52,
+       "ans_rate": 1,
+       "prec": 0.52
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 77,
+       "wrong": 23,
+       "acc": 0.77,
+       "ans_rate": 1,
+       "prec": 0.77
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 31,
+       "wrong": 19,
+       "acc": 0.62,
+       "ans_rate": 1,
+       "prec": 0.62
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.5716666666666667,
+      0.6533333333333333
+     ],
+     "cacheEntries": 66
+    },
+    "UB": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 464,
+       "wrong": 136,
+       "acc": 0.7733333333333333,
+       "ans_rate": 1,
+       "prec": 0.7733333333333333
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 257,
+       "wrong": 122,
+       "acc": 0.6781002638522428,
+       "ans_rate": 1,
+       "prec": 0.6781002638522428
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 142,
+       "wrong": 8,
+       "acc": 0.9466666666666667,
+       "ans_rate": 1,
+       "prec": 0.9466666666666667
       },
       "S2": {
        "n": 200,
@@ -536,8 +713,8 @@
       }
      },
      "ci95": [
-      0.7416666666666667,
-      0.81
+      0.74,
+      0.8066666666666666
      ]
     }
    },
@@ -1009,27 +1186,115 @@
      ],
      "cacheEntries": 72
     },
-    "UB": {
+    "B3": {
      "summary": {
       "all": {
        "n": 600,
        "answered": 600,
        "held": 0,
-       "correct": 465,
-       "wrong": 135,
-       "acc": 0.775,
+       "correct": 349,
+       "wrong": 251,
+       "acc": 0.5816666666666667,
        "ans_rate": 1,
-       "prec": 0.775
+       "prec": 0.5816666666666667
       },
       "need": {
        "n": 379,
        "answered": 379,
        "held": 0,
-       "correct": 258,
-       "wrong": 121,
-       "acc": 0.6807387862796834,
+       "correct": 142,
+       "wrong": 237,
+       "acc": 0.37467018469656993,
        "ans_rate": 1,
-       "prec": 0.6807387862796834
+       "prec": 0.37467018469656993
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 132,
+       "wrong": 18,
+       "acc": 0.88,
+       "ans_rate": 1,
+       "prec": 0.88
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 69,
+       "wrong": 131,
+       "acc": 0.345,
+       "ans_rate": 1,
+       "prec": 0.345
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 78,
+       "wrong": 72,
+       "acc": 0.52,
+       "ans_rate": 1,
+       "prec": 0.52
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 70,
+       "wrong": 30,
+       "acc": 0.7,
+       "ans_rate": 1,
+       "prec": 0.7
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 29,
+       "wrong": 21,
+       "acc": 0.58,
+       "ans_rate": 1,
+       "prec": 0.58
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 41,
+       "wrong": 9,
+       "acc": 0.82,
+       "ans_rate": 1,
+       "prec": 0.82
+      }
+     },
+     "ci95": [
+      0.5383333333333333,
+      0.625
+     ]
+    },
+    "P2L": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 367,
+       "wrong": 233,
+       "acc": 0.6116666666666667,
+       "ans_rate": 1,
+       "prec": 0.6116666666666667
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 160,
+       "wrong": 219,
+       "acc": 0.42216358839050133,
+       "ans_rate": 1,
+       "prec": 0.42216358839050133
       },
       "S1": {
        "n": 150,
@@ -1040,6 +1305,95 @@
        "acc": 0.9533333333333334,
        "ans_rate": 1,
        "prec": 0.9533333333333334
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 69,
+       "wrong": 131,
+       "acc": 0.345,
+       "ans_rate": 1,
+       "prec": 0.345
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 78,
+       "wrong": 72,
+       "acc": 0.52,
+       "ans_rate": 1,
+       "prec": 0.52
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 77,
+       "wrong": 23,
+       "acc": 0.77,
+       "ans_rate": 1,
+       "prec": 0.77
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 31,
+       "wrong": 19,
+       "acc": 0.62,
+       "ans_rate": 1,
+       "prec": 0.62
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.5716666666666667,
+      0.6533333333333333
+     ],
+     "cacheEntries": 72
+    },
+    "UB": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 464,
+       "wrong": 136,
+       "acc": 0.7733333333333333,
+       "ans_rate": 1,
+       "prec": 0.7733333333333333
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 257,
+       "wrong": 122,
+       "acc": 0.6781002638522428,
+       "ans_rate": 1,
+       "prec": 0.6781002638522428
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 142,
+       "wrong": 8,
+       "acc": 0.9466666666666667,
+       "ans_rate": 1,
+       "prec": 0.9466666666666667
       },
       "S2": {
        "n": 200,
@@ -1093,8 +1447,8 @@
       }
      },
      "ci95": [
-      0.7416666666666667,
-      0.81
+      0.74,
+      0.8066666666666666
      ]
     }
    },
@@ -1566,27 +1920,115 @@
      ],
      "cacheEntries": 76
     },
-    "UB": {
+    "B3": {
      "summary": {
       "all": {
        "n": 600,
        "answered": 600,
        "held": 0,
-       "correct": 465,
-       "wrong": 135,
-       "acc": 0.775,
+       "correct": 349,
+       "wrong": 251,
+       "acc": 0.5816666666666667,
        "ans_rate": 1,
-       "prec": 0.775
+       "prec": 0.5816666666666667
       },
       "need": {
        "n": 379,
        "answered": 379,
        "held": 0,
-       "correct": 258,
-       "wrong": 121,
-       "acc": 0.6807387862796834,
+       "correct": 142,
+       "wrong": 237,
+       "acc": 0.37467018469656993,
        "ans_rate": 1,
-       "prec": 0.6807387862796834
+       "prec": 0.37467018469656993
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 132,
+       "wrong": 18,
+       "acc": 0.88,
+       "ans_rate": 1,
+       "prec": 0.88
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 69,
+       "wrong": 131,
+       "acc": 0.345,
+       "ans_rate": 1,
+       "prec": 0.345
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 78,
+       "wrong": 72,
+       "acc": 0.52,
+       "ans_rate": 1,
+       "prec": 0.52
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 70,
+       "wrong": 30,
+       "acc": 0.7,
+       "ans_rate": 1,
+       "prec": 0.7
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 29,
+       "wrong": 21,
+       "acc": 0.58,
+       "ans_rate": 1,
+       "prec": 0.58
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 41,
+       "wrong": 9,
+       "acc": 0.82,
+       "ans_rate": 1,
+       "prec": 0.82
+      }
+     },
+     "ci95": [
+      0.5383333333333333,
+      0.625
+     ]
+    },
+    "P2L": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 367,
+       "wrong": 233,
+       "acc": 0.6116666666666667,
+       "ans_rate": 1,
+       "prec": 0.6116666666666667
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 160,
+       "wrong": 219,
+       "acc": 0.42216358839050133,
+       "ans_rate": 1,
+       "prec": 0.42216358839050133
       },
       "S1": {
        "n": 150,
@@ -1597,6 +2039,95 @@
        "acc": 0.9533333333333334,
        "ans_rate": 1,
        "prec": 0.9533333333333334
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 69,
+       "wrong": 131,
+       "acc": 0.345,
+       "ans_rate": 1,
+       "prec": 0.345
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 78,
+       "wrong": 72,
+       "acc": 0.52,
+       "ans_rate": 1,
+       "prec": 0.52
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 77,
+       "wrong": 23,
+       "acc": 0.77,
+       "ans_rate": 1,
+       "prec": 0.77
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 31,
+       "wrong": 19,
+       "acc": 0.62,
+       "ans_rate": 1,
+       "prec": 0.62
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.5716666666666667,
+      0.6533333333333333
+     ],
+     "cacheEntries": 76
+    },
+    "UB": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 464,
+       "wrong": 136,
+       "acc": 0.7733333333333333,
+       "ans_rate": 1,
+       "prec": 0.7733333333333333
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 257,
+       "wrong": 122,
+       "acc": 0.6781002638522428,
+       "ans_rate": 1,
+       "prec": 0.6781002638522428
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 142,
+       "wrong": 8,
+       "acc": 0.9466666666666667,
+       "ans_rate": 1,
+       "prec": 0.9466666666666667
       },
       "S2": {
        "n": 200,
@@ -1650,8 +2181,8 @@
       }
      },
      "ci95": [
-      0.7416666666666667,
-      0.81
+      0.74,
+      0.8066666666666666
      ]
     }
    },
