@@ -1,0 +1,1549 @@
+{
+ "today": "2026-11-28",
+ "tauHit": 0.93,
+ "tauLow": 0.86,
+ "cloud": false,
+ "cloudFill": false,
+ "local": false,
+ "days": {
+  "7": {
+   "conds": {
+    "B1": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 281,
+       "wrong": 319,
+       "acc": 0.4683333333333333,
+       "ans_rate": 1,
+       "prec": 0.4683333333333333
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 74,
+       "wrong": 305,
+       "acc": 0.19525065963060687,
+       "ans_rate": 1,
+       "prec": 0.19525065963060687
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 118,
+       "wrong": 32,
+       "acc": 0.7866666666666666,
+       "ans_rate": 1,
+       "prec": 0.7866666666666666
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 34,
+       "wrong": 166,
+       "acc": 0.17,
+       "ans_rate": 1,
+       "prec": 0.17
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 62,
+       "wrong": 88,
+       "acc": 0.41333333333333333,
+       "ans_rate": 1,
+       "prec": 0.41333333333333333
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 67,
+       "wrong": 33,
+       "acc": 0.67,
+       "ans_rate": 1,
+       "prec": 0.67
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 25,
+       "wrong": 25,
+       "acc": 0.5,
+       "ans_rate": 1,
+       "prec": 0.5
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 42,
+       "wrong": 8,
+       "acc": 0.84,
+       "ans_rate": 1,
+       "prec": 0.84
+      }
+     },
+     "ci95": [
+      0.4266666666666667,
+      0.5066666666666667
+     ]
+    },
+    "B2": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 61,
+       "held": 539,
+       "correct": 12,
+       "wrong": 49,
+       "acc": 0.02,
+       "ans_rate": 0.10166666666666667,
+       "prec": 0.19672131147540983
+      },
+      "need": {
+       "n": 379,
+       "answered": 19,
+       "held": 360,
+       "correct": 3,
+       "wrong": 16,
+       "acc": 0.0079155672823219,
+       "ans_rate": 0.05013192612137203,
+       "prec": 0.15789473684210525
+      },
+      "S1": {
+       "n": 150,
+       "answered": 36,
+       "held": 114,
+       "correct": 8,
+       "wrong": 28,
+       "acc": 0.05333333333333334,
+       "ans_rate": 0.24,
+       "prec": 0.2222222222222222
+      },
+      "S2": {
+       "n": 200,
+       "answered": 1,
+       "held": 199,
+       "correct": 1,
+       "wrong": 0,
+       "acc": 0.005,
+       "ans_rate": 0.005,
+       "prec": 1
+      },
+      "S3": {
+       "n": 150,
+       "answered": 1,
+       "held": 149,
+       "correct": 0,
+       "wrong": 1,
+       "acc": 0,
+       "ans_rate": 0.006666666666666667,
+       "prec": 0
+      },
+      "S4": {
+       "n": 100,
+       "answered": 23,
+       "held": 77,
+       "correct": 3,
+       "wrong": 20,
+       "acc": 0.03,
+       "ans_rate": 0.23,
+       "prec": 0.13043478260869565
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 0,
+       "held": 50,
+       "correct": 0,
+       "wrong": 0,
+       "acc": 0,
+       "ans_rate": 0,
+       "prec": 0
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 23,
+       "held": 27,
+       "correct": 3,
+       "wrong": 20,
+       "acc": 0.06,
+       "ans_rate": 0.46,
+       "prec": 0.13043478260869565
+      }
+     },
+     "ci95": [
+      0.01,
+      0.03333333333333333
+     ]
+    },
+    "P1": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 278,
+       "held": 322,
+       "correct": 257,
+       "wrong": 21,
+       "acc": 0.42833333333333334,
+       "ans_rate": 0.4633333333333333,
+       "prec": 0.9244604316546763
+      },
+      "need": {
+       "n": 379,
+       "answered": 57,
+       "held": 322,
+       "correct": 50,
+       "wrong": 7,
+       "acc": 0.13192612137203166,
+       "ans_rate": 0.1503957783641161,
+       "prec": 0.8771929824561403
+      },
+      "S1": {
+       "n": 150,
+       "answered": 140,
+       "held": 10,
+       "correct": 135,
+       "wrong": 5,
+       "acc": 0.9,
+       "ans_rate": 0.9333333333333333,
+       "prec": 0.9642857142857143
+      },
+      "S2": {
+       "n": 200,
+       "answered": 3,
+       "held": 197,
+       "correct": 0,
+       "wrong": 3,
+       "acc": 0,
+       "ans_rate": 0.015,
+       "prec": 0
+      },
+      "S3": {
+       "n": 150,
+       "answered": 67,
+       "held": 83,
+       "correct": 57,
+       "wrong": 10,
+       "acc": 0.38,
+       "ans_rate": 0.44666666666666666,
+       "prec": 0.8507462686567164
+      },
+      "S4": {
+       "n": 100,
+       "answered": 68,
+       "held": 32,
+       "correct": 65,
+       "wrong": 3,
+       "acc": 0.65,
+       "ans_rate": 0.68,
+       "prec": 0.9558823529411765
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 19,
+       "held": 31,
+       "correct": 19,
+       "wrong": 0,
+       "acc": 0.38,
+       "ans_rate": 0.38,
+       "prec": 1
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 49,
+       "held": 1,
+       "correct": 46,
+       "wrong": 3,
+       "acc": 0.92,
+       "ans_rate": 0.98,
+       "prec": 0.9387755102040817
+      }
+     },
+     "ci95": [
+      0.39,
+      0.4716666666666667
+     ],
+     "cacheEntries": 51
+    },
+    "P1d": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 305,
+       "wrong": 295,
+       "acc": 0.5083333333333333,
+       "ans_rate": 1,
+       "prec": 0.5083333333333333
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 98,
+       "wrong": 281,
+       "acc": 0.25857519788918204,
+       "ans_rate": 1,
+       "prec": 0.25857519788918204
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 136,
+       "wrong": 14,
+       "acc": 0.9066666666666666,
+       "ans_rate": 1,
+       "prec": 0.9066666666666666
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 34,
+       "wrong": 166,
+       "acc": 0.17,
+       "ans_rate": 1,
+       "prec": 0.17
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 62,
+       "wrong": 88,
+       "acc": 0.41333333333333333,
+       "ans_rate": 1,
+       "prec": 0.41333333333333333
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 73,
+       "wrong": 27,
+       "acc": 0.73,
+       "ans_rate": 1,
+       "prec": 0.73
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 27,
+       "wrong": 23,
+       "acc": 0.54,
+       "ans_rate": 1,
+       "prec": 0.54
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.4666666666666667,
+      0.5466666666666666
+     ],
+     "cacheEntries": 51
+    },
+    "P2": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 290,
+       "held": 310,
+       "correct": 266,
+       "wrong": 24,
+       "acc": 0.44333333333333336,
+       "ans_rate": 0.48333333333333334,
+       "prec": 0.9172413793103448
+      },
+      "need": {
+       "n": 379,
+       "answered": 69,
+       "held": 310,
+       "correct": 59,
+       "wrong": 10,
+       "acc": 0.15567282321899736,
+       "ans_rate": 0.1820580474934037,
+       "prec": 0.855072463768116
+      },
+      "S1": {
+       "n": 150,
+       "answered": 147,
+       "held": 3,
+       "correct": 140,
+       "wrong": 7,
+       "acc": 0.9333333333333333,
+       "ans_rate": 0.98,
+       "prec": 0.9523809523809523
+      },
+      "S2": {
+       "n": 200,
+       "answered": 4,
+       "held": 196,
+       "correct": 1,
+       "wrong": 3,
+       "acc": 0.005,
+       "ans_rate": 0.02,
+       "prec": 0.25
+      },
+      "S3": {
+       "n": 150,
+       "answered": 67,
+       "held": 83,
+       "correct": 57,
+       "wrong": 10,
+       "acc": 0.38,
+       "ans_rate": 0.44666666666666666,
+       "prec": 0.8507462686567164
+      },
+      "S4": {
+       "n": 100,
+       "answered": 72,
+       "held": 28,
+       "correct": 68,
+       "wrong": 4,
+       "acc": 0.68,
+       "ans_rate": 0.72,
+       "prec": 0.9444444444444444
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 22,
+       "held": 28,
+       "correct": 22,
+       "wrong": 0,
+       "acc": 0.44,
+       "ans_rate": 0.44,
+       "prec": 1
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.405,
+      0.485
+     ],
+     "cacheEntries": 66
+    }
+   },
+   "mcnemar": {
+    "P2_vs_B2": {
+     "a_only": 255,
+     "b_only": 1,
+     "p": 4.438990637318545e-75
+    },
+    "P2_vs_B1": {
+     "a_only": 32,
+     "b_only": 47,
+     "p": 0.11466035574580127
+    },
+    "P1_vs_B2": {
+     "a_only": 246,
+     "b_only": 1,
+     "p": 2.1931722769033444e-72
+    },
+    "P1d_vs_B1": {
+     "a_only": 24,
+     "b_only": 0,
+     "p": 1.1920928955078125e-7
+    }
+   }
+  },
+  "14": {
+   "conds": {
+    "B1": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 281,
+       "wrong": 319,
+       "acc": 0.4683333333333333,
+       "ans_rate": 1,
+       "prec": 0.4683333333333333
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 74,
+       "wrong": 305,
+       "acc": 0.19525065963060687,
+       "ans_rate": 1,
+       "prec": 0.19525065963060687
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 118,
+       "wrong": 32,
+       "acc": 0.7866666666666666,
+       "ans_rate": 1,
+       "prec": 0.7866666666666666
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 34,
+       "wrong": 166,
+       "acc": 0.17,
+       "ans_rate": 1,
+       "prec": 0.17
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 62,
+       "wrong": 88,
+       "acc": 0.41333333333333333,
+       "ans_rate": 1,
+       "prec": 0.41333333333333333
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 67,
+       "wrong": 33,
+       "acc": 0.67,
+       "ans_rate": 1,
+       "prec": 0.67
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 25,
+       "wrong": 25,
+       "acc": 0.5,
+       "ans_rate": 1,
+       "prec": 0.5
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 42,
+       "wrong": 8,
+       "acc": 0.84,
+       "ans_rate": 1,
+       "prec": 0.84
+      }
+     },
+     "ci95": [
+      0.4266666666666667,
+      0.5066666666666667
+     ]
+    },
+    "B2": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 107,
+       "held": 493,
+       "correct": 23,
+       "wrong": 84,
+       "acc": 0.03833333333333333,
+       "ans_rate": 0.17833333333333334,
+       "prec": 0.21495327102803738
+      },
+      "need": {
+       "n": 379,
+       "answered": 32,
+       "held": 347,
+       "correct": 8,
+       "wrong": 24,
+       "acc": 0.021108179419525065,
+       "ans_rate": 0.08443271767810026,
+       "prec": 0.25
+      },
+      "S1": {
+       "n": 150,
+       "answered": 61,
+       "held": 89,
+       "correct": 10,
+       "wrong": 51,
+       "acc": 0.06666666666666667,
+       "ans_rate": 0.4066666666666667,
+       "prec": 0.16393442622950818
+      },
+      "S2": {
+       "n": 200,
+       "answered": 3,
+       "held": 197,
+       "correct": 3,
+       "wrong": 0,
+       "acc": 0.015,
+       "ans_rate": 0.015,
+       "prec": 1
+      },
+      "S3": {
+       "n": 150,
+       "answered": 4,
+       "held": 146,
+       "correct": 0,
+       "wrong": 4,
+       "acc": 0,
+       "ans_rate": 0.02666666666666667,
+       "prec": 0
+      },
+      "S4": {
+       "n": 100,
+       "answered": 39,
+       "held": 61,
+       "correct": 10,
+       "wrong": 29,
+       "acc": 0.1,
+       "ans_rate": 0.39,
+       "prec": 0.2564102564102564
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 0,
+       "held": 50,
+       "correct": 0,
+       "wrong": 0,
+       "acc": 0,
+       "ans_rate": 0,
+       "prec": 0
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 39,
+       "held": 11,
+       "correct": 10,
+       "wrong": 29,
+       "acc": 0.2,
+       "ans_rate": 0.78,
+       "prec": 0.2564102564102564
+      }
+     },
+     "ci95": [
+      0.023333333333333334,
+      0.055
+     ]
+    },
+    "P1": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 288,
+       "held": 312,
+       "correct": 264,
+       "wrong": 24,
+       "acc": 0.44,
+       "ans_rate": 0.48,
+       "prec": 0.9166666666666666
+      },
+      "need": {
+       "n": 379,
+       "answered": 67,
+       "held": 312,
+       "correct": 57,
+       "wrong": 10,
+       "acc": 0.1503957783641161,
+       "ans_rate": 0.17678100263852242,
+       "prec": 0.8507462686567164
+      },
+      "S1": {
+       "n": 150,
+       "answered": 147,
+       "held": 3,
+       "correct": 140,
+       "wrong": 7,
+       "acc": 0.9333333333333333,
+       "ans_rate": 0.98,
+       "prec": 0.9523809523809523
+      },
+      "S2": {
+       "n": 200,
+       "answered": 3,
+       "held": 197,
+       "correct": 0,
+       "wrong": 3,
+       "acc": 0,
+       "ans_rate": 0.015,
+       "prec": 0
+      },
+      "S3": {
+       "n": 150,
+       "answered": 67,
+       "held": 83,
+       "correct": 57,
+       "wrong": 10,
+       "acc": 0.38,
+       "ans_rate": 0.44666666666666666,
+       "prec": 0.8507462686567164
+      },
+      "S4": {
+       "n": 100,
+       "answered": 71,
+       "held": 29,
+       "correct": 67,
+       "wrong": 4,
+       "acc": 0.67,
+       "ans_rate": 0.71,
+       "prec": 0.9436619718309859
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 21,
+       "held": 29,
+       "correct": 21,
+       "wrong": 0,
+       "acc": 0.42,
+       "ans_rate": 0.42,
+       "prec": 1
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.4,
+      0.4816666666666667
+     ],
+     "cacheEntries": 66
+    },
+    "P1d": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 311,
+       "wrong": 289,
+       "acc": 0.5183333333333333,
+       "ans_rate": 1,
+       "prec": 0.5183333333333333
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 104,
+       "wrong": 275,
+       "acc": 0.27440633245382584,
+       "ans_rate": 1,
+       "prec": 0.27440633245382584
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 140,
+       "wrong": 10,
+       "acc": 0.9333333333333333,
+       "ans_rate": 1,
+       "prec": 0.9333333333333333
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 34,
+       "wrong": 166,
+       "acc": 0.17,
+       "ans_rate": 1,
+       "prec": 0.17
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 62,
+       "wrong": 88,
+       "acc": 0.41333333333333333,
+       "ans_rate": 1,
+       "prec": 0.41333333333333333
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 75,
+       "wrong": 25,
+       "acc": 0.75,
+       "ans_rate": 1,
+       "prec": 0.75
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 29,
+       "wrong": 21,
+       "acc": 0.58,
+       "ans_rate": 1,
+       "prec": 0.58
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.475,
+      0.5583333333333333
+     ],
+     "cacheEntries": 66
+    },
+    "P2": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 291,
+       "held": 309,
+       "correct": 267,
+       "wrong": 24,
+       "acc": 0.445,
+       "ans_rate": 0.485,
+       "prec": 0.9175257731958762
+      },
+      "need": {
+       "n": 379,
+       "answered": 70,
+       "held": 309,
+       "correct": 60,
+       "wrong": 10,
+       "acc": 0.158311345646438,
+       "ans_rate": 0.18469656992084432,
+       "prec": 0.8571428571428571
+      },
+      "S1": {
+       "n": 150,
+       "answered": 148,
+       "held": 2,
+       "correct": 141,
+       "wrong": 7,
+       "acc": 0.94,
+       "ans_rate": 0.9866666666666667,
+       "prec": 0.9527027027027027
+      },
+      "S2": {
+       "n": 200,
+       "answered": 4,
+       "held": 196,
+       "correct": 1,
+       "wrong": 3,
+       "acc": 0.005,
+       "ans_rate": 0.02,
+       "prec": 0.25
+      },
+      "S3": {
+       "n": 150,
+       "answered": 67,
+       "held": 83,
+       "correct": 57,
+       "wrong": 10,
+       "acc": 0.38,
+       "ans_rate": 0.44666666666666666,
+       "prec": 0.8507462686567164
+      },
+      "S4": {
+       "n": 100,
+       "answered": 72,
+       "held": 28,
+       "correct": 68,
+       "wrong": 4,
+       "acc": 0.68,
+       "ans_rate": 0.72,
+       "prec": 0.9444444444444444
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 22,
+       "held": 28,
+       "correct": 22,
+       "wrong": 0,
+       "acc": 0.44,
+       "ans_rate": 0.44,
+       "prec": 1
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.405,
+      0.4866666666666667
+     ],
+     "cacheEntries": 72
+    }
+   },
+   "mcnemar": {
+    "P2_vs_B2": {
+     "a_only": 247,
+     "b_only": 3,
+     "p": 2.878954254955859e-69
+    },
+    "P2_vs_B1": {
+     "a_only": 33,
+     "b_only": 47,
+     "p": 0.14563545440298267
+    },
+    "P1_vs_B2": {
+     "a_only": 244,
+     "b_only": 3,
+     "p": 2.2212448820477072e-68
+    },
+    "P1d_vs_B1": {
+     "a_only": 30,
+     "b_only": 0,
+     "p": 1.862645149230957e-9
+    }
+   }
+  },
+  "30": {
+   "conds": {
+    "B1": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 281,
+       "wrong": 319,
+       "acc": 0.4683333333333333,
+       "ans_rate": 1,
+       "prec": 0.4683333333333333
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 74,
+       "wrong": 305,
+       "acc": 0.19525065963060687,
+       "ans_rate": 1,
+       "prec": 0.19525065963060687
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 118,
+       "wrong": 32,
+       "acc": 0.7866666666666666,
+       "ans_rate": 1,
+       "prec": 0.7866666666666666
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 34,
+       "wrong": 166,
+       "acc": 0.17,
+       "ans_rate": 1,
+       "prec": 0.17
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 62,
+       "wrong": 88,
+       "acc": 0.41333333333333333,
+       "ans_rate": 1,
+       "prec": 0.41333333333333333
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 67,
+       "wrong": 33,
+       "acc": 0.67,
+       "ans_rate": 1,
+       "prec": 0.67
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 25,
+       "wrong": 25,
+       "acc": 0.5,
+       "ans_rate": 1,
+       "prec": 0.5
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 42,
+       "wrong": 8,
+       "acc": 0.84,
+       "ans_rate": 1,
+       "prec": 0.84
+      }
+     },
+     "ci95": [
+      0.4266666666666667,
+      0.5066666666666667
+     ]
+    },
+    "B2": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 141,
+       "held": 459,
+       "correct": 39,
+       "wrong": 102,
+       "acc": 0.065,
+       "ans_rate": 0.235,
+       "prec": 0.2765957446808511
+      },
+      "need": {
+       "n": 379,
+       "answered": 40,
+       "held": 339,
+       "correct": 12,
+       "wrong": 28,
+       "acc": 0.0316622691292876,
+       "ans_rate": 0.10554089709762533,
+       "prec": 0.3
+      },
+      "S1": {
+       "n": 150,
+       "answered": 81,
+       "held": 69,
+       "correct": 16,
+       "wrong": 65,
+       "acc": 0.10666666666666667,
+       "ans_rate": 0.54,
+       "prec": 0.19753086419753085
+      },
+      "S2": {
+       "n": 200,
+       "answered": 4,
+       "held": 196,
+       "correct": 4,
+       "wrong": 0,
+       "acc": 0.02,
+       "ans_rate": 0.02,
+       "prec": 1
+      },
+      "S3": {
+       "n": 150,
+       "answered": 6,
+       "held": 144,
+       "correct": 0,
+       "wrong": 6,
+       "acc": 0,
+       "ans_rate": 0.04,
+       "prec": 0
+      },
+      "S4": {
+       "n": 100,
+       "answered": 50,
+       "held": 50,
+       "correct": 19,
+       "wrong": 31,
+       "acc": 0.19,
+       "ans_rate": 0.5,
+       "prec": 0.38
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 0,
+       "held": 50,
+       "correct": 0,
+       "wrong": 0,
+       "acc": 0,
+       "ans_rate": 0,
+       "prec": 0
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 19,
+       "wrong": 31,
+       "acc": 0.38,
+       "ans_rate": 1,
+       "prec": 0.38
+      }
+     },
+     "ci95": [
+      0.04666666666666667,
+      0.085
+     ]
+    },
+    "P1": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 289,
+       "held": 311,
+       "correct": 265,
+       "wrong": 24,
+       "acc": 0.44166666666666665,
+       "ans_rate": 0.4816666666666667,
+       "prec": 0.916955017301038
+      },
+      "need": {
+       "n": 379,
+       "answered": 68,
+       "held": 311,
+       "correct": 58,
+       "wrong": 10,
+       "acc": 0.15303430079155672,
+       "ans_rate": 0.17941952506596306,
+       "prec": 0.8529411764705882
+      },
+      "S1": {
+       "n": 150,
+       "answered": 148,
+       "held": 2,
+       "correct": 141,
+       "wrong": 7,
+       "acc": 0.94,
+       "ans_rate": 0.9866666666666667,
+       "prec": 0.9527027027027027
+      },
+      "S2": {
+       "n": 200,
+       "answered": 3,
+       "held": 197,
+       "correct": 0,
+       "wrong": 3,
+       "acc": 0,
+       "ans_rate": 0.015,
+       "prec": 0
+      },
+      "S3": {
+       "n": 150,
+       "answered": 67,
+       "held": 83,
+       "correct": 57,
+       "wrong": 10,
+       "acc": 0.38,
+       "ans_rate": 0.44666666666666666,
+       "prec": 0.8507462686567164
+      },
+      "S4": {
+       "n": 100,
+       "answered": 71,
+       "held": 29,
+       "correct": 67,
+       "wrong": 4,
+       "acc": 0.67,
+       "ans_rate": 0.71,
+       "prec": 0.9436619718309859
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 21,
+       "held": 29,
+       "correct": 21,
+       "wrong": 0,
+       "acc": 0.42,
+       "ans_rate": 0.42,
+       "prec": 1
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.40166666666666667,
+      0.48333333333333334
+     ],
+     "cacheEntries": 73
+    },
+    "P1d": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 600,
+       "held": 0,
+       "correct": 312,
+       "wrong": 288,
+       "acc": 0.52,
+       "ans_rate": 1,
+       "prec": 0.52
+      },
+      "need": {
+       "n": 379,
+       "answered": 379,
+       "held": 0,
+       "correct": 105,
+       "wrong": 274,
+       "acc": 0.2770448548812665,
+       "ans_rate": 1,
+       "prec": 0.2770448548812665
+      },
+      "S1": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 141,
+       "wrong": 9,
+       "acc": 0.94,
+       "ans_rate": 1,
+       "prec": 0.94
+      },
+      "S2": {
+       "n": 200,
+       "answered": 200,
+       "held": 0,
+       "correct": 34,
+       "wrong": 166,
+       "acc": 0.17,
+       "ans_rate": 1,
+       "prec": 0.17
+      },
+      "S3": {
+       "n": 150,
+       "answered": 150,
+       "held": 0,
+       "correct": 62,
+       "wrong": 88,
+       "acc": 0.41333333333333333,
+       "ans_rate": 1,
+       "prec": 0.41333333333333333
+      },
+      "S4": {
+       "n": 100,
+       "answered": 100,
+       "held": 0,
+       "correct": 75,
+       "wrong": 25,
+       "acc": 0.75,
+       "ans_rate": 1,
+       "prec": 0.75
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 29,
+       "wrong": 21,
+       "acc": 0.58,
+       "ans_rate": 1,
+       "prec": 0.58
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.4766666666666667,
+      0.56
+     ],
+     "cacheEntries": 73
+    },
+    "P2": {
+     "summary": {
+      "all": {
+       "n": 600,
+       "answered": 292,
+       "held": 308,
+       "correct": 268,
+       "wrong": 24,
+       "acc": 0.44666666666666666,
+       "ans_rate": 0.4866666666666667,
+       "prec": 0.9178082191780822
+      },
+      "need": {
+       "n": 379,
+       "answered": 71,
+       "held": 308,
+       "correct": 61,
+       "wrong": 10,
+       "acc": 0.16094986807387862,
+       "ans_rate": 0.18733509234828497,
+       "prec": 0.8591549295774648
+      },
+      "S1": {
+       "n": 150,
+       "answered": 149,
+       "held": 1,
+       "correct": 142,
+       "wrong": 7,
+       "acc": 0.9466666666666667,
+       "ans_rate": 0.9933333333333333,
+       "prec": 0.9530201342281879
+      },
+      "S2": {
+       "n": 200,
+       "answered": 4,
+       "held": 196,
+       "correct": 1,
+       "wrong": 3,
+       "acc": 0.005,
+       "ans_rate": 0.02,
+       "prec": 0.25
+      },
+      "S3": {
+       "n": 150,
+       "answered": 67,
+       "held": 83,
+       "correct": 57,
+       "wrong": 10,
+       "acc": 0.38,
+       "ans_rate": 0.44666666666666666,
+       "prec": 0.8507462686567164
+      },
+      "S4": {
+       "n": 100,
+       "answered": 72,
+       "held": 28,
+       "correct": 68,
+       "wrong": 4,
+       "acc": 0.68,
+       "ans_rate": 0.72,
+       "prec": 0.9444444444444444
+      },
+      "S4_new_name": {
+       "n": 50,
+       "answered": 22,
+       "held": 28,
+       "correct": 22,
+       "wrong": 0,
+       "acc": 0.44,
+       "ans_rate": 0.44,
+       "prec": 1
+      },
+      "S4_data_update": {
+       "n": 50,
+       "answered": 50,
+       "held": 0,
+       "correct": 46,
+       "wrong": 4,
+       "acc": 0.92,
+       "ans_rate": 1,
+       "prec": 0.92
+      }
+     },
+     "ci95": [
+      0.4066666666666667,
+      0.48833333333333334
+     ],
+     "cacheEntries": 76
+    }
+   },
+   "mcnemar": {
+    "P2_vs_B2": {
+     "a_only": 234,
+     "b_only": 5,
+     "p": 1.441058186617505e-62
+    },
+    "P2_vs_B1": {
+     "a_only": 34,
+     "b_only": 47,
+     "p": 0.18207674694084328
+    },
+    "P1_vs_B2": {
+     "a_only": 231,
+     "b_only": 5,
+     "p": 1.0820044836873242e-61
+    },
+    "P1d_vs_B1": {
+     "a_only": 31,
+     "b_only": 0,
+     "p": 9.313225746154785e-10
+    }
+   }
+  }
+ },
+ "sweep": [
+  {
+   "tau": 0.8,
+   "P2": {
+    "acc": 0.5133333333333333,
+    "ans_rate": 0.6316666666666667,
+    "prec": 0.8126649076517151
+   },
+   "B2": {
+    "acc": 0.14166666666666666,
+    "ans_rate": 0.5833333333333334,
+    "prec": 0.24285714285714285
+   }
+  },
+  {
+   "tau": 0.82,
+   "P2": {
+    "acc": 0.5066666666666667,
+    "ans_rate": 0.6033333333333334,
+    "prec": 0.8397790055248618
+   },
+   "B2": {
+    "acc": 0.12333333333333334,
+    "ans_rate": 0.5183333333333333,
+    "prec": 0.2379421221864952
+   }
+  },
+  {
+   "tau": 0.84,
+   "P2": {
+    "acc": 0.5,
+    "ans_rate": 0.58,
+    "prec": 0.8620689655172413
+   },
+   "B2": {
+    "acc": 0.11666666666666667,
+    "ans_rate": 0.465,
+    "prec": 0.25089605734767023
+   }
+  },
+  {
+   "tau": 0.86,
+   "P2": {
+    "acc": 0.4866666666666667,
+    "ans_rate": 0.5533333333333333,
+    "prec": 0.8795180722891566
+   },
+   "B2": {
+    "acc": 0.11333333333333333,
+    "ans_rate": 0.42833333333333334,
+    "prec": 0.26459143968871596
+   }
+  },
+  {
+   "tau": 0.88,
+   "P2": {
+    "acc": 0.475,
+    "ans_rate": 0.5233333333333333,
+    "prec": 0.9076433121019108
+   },
+   "B2": {
+    "acc": 0.09666666666666666,
+    "ans_rate": 0.375,
+    "prec": 0.2577777777777778
+   }
+  },
+  {
+   "tau": 0.9,
+   "P2": {
+    "acc": 0.4633333333333333,
+    "ans_rate": 0.5066666666666667,
+    "prec": 0.9144736842105263
+   },
+   "B2": {
+    "acc": 0.08666666666666667,
+    "ans_rate": 0.3233333333333333,
+    "prec": 0.26804123711340205
+   }
+  },
+  {
+   "tau": 0.92,
+   "P2": {
+    "acc": 0.45,
+    "ans_rate": 0.49,
+    "prec": 0.9183673469387755
+   },
+   "B2": {
+    "acc": 0.07333333333333333,
+    "ans_rate": 0.2683333333333333,
+    "prec": 0.2732919254658385
+   }
+  },
+  {
+   "tau": 0.94,
+   "P2": {
+    "acc": 0.44333333333333336,
+    "ans_rate": 0.4816666666666667,
+    "prec": 0.9204152249134948
+   },
+   "B2": {
+    "acc": 0.04666666666666667,
+    "ans_rate": 0.18833333333333332,
+    "prec": 0.24778761061946902
+   }
+  },
+  {
+   "tau": 0.96,
+   "P2": {
+    "acc": 0.44166666666666665,
+    "ans_rate": 0.4766666666666667,
+    "prec": 0.9265734265734266
+   },
+   "B2": {
+    "acc": 0.03166666666666667,
+    "ans_rate": 0.10666666666666667,
+    "prec": 0.296875
+   }
+  },
+  {
+   "tau": 0.98,
+   "P2": {
+    "acc": 0.44166666666666665,
+    "ans_rate": 0.4766666666666667,
+    "prec": 0.9265734265734266
+   },
+   "B2": {
+    "acc": 0.03166666666666667,
+    "ans_rate": 0.08333333333333333,
+    "prec": 0.38
+   }
+  }
+ ]
+}
