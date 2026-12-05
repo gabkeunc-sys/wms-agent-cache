@@ -1,0 +1,419 @@
+%% Manuscript for Cluster Computing (Springer Nature)
+%% Template: Springer Nature LaTeX template (sn-jnl.cls, sn-basic.bst). See README.md.
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Offline-Resilient NL Querying for WMS]{Offline-Resilient Natural Language Querying for Warehouse Management Systems: A Stale-While-Revalidate Query-Specification Cache for Cloud LLMs}
+
+\author*[1]{\fnm{Gabkeun} \sur{Choi}}\email{TBD}
+\affil*[1]{\orgname{TBD}, \orgaddress{\city{Seoul}, \country{Republic of Korea}}}
+
+\abstract{Warehouse management systems (WMS) that answer natural-language questions through a cloud large language model (LLM) stop working when the network fails. Semantic caches reuse past answers, but warehouse data change daily, so cached answers soon become stale. We cache the executable query specification produced by the LLM instead of the answer, and recompute results on local data every time. Following the stale-while-revalidate pattern, the system answers from the cache first while the cloud LLM reinterprets in the background; new master data invalidate affected entries, and write commands are queued offline and re-confirmed on reconnection. In an outage simulation with 600 test questions, 92.0\% of the specification cache's answers were correct, versus 27.3\% for an answer cache and 77.3\% for an online cloud LLM. After a data update, it answered 92\% of repeated questions correctly, against 38\% for the answer cache.}
+
+\keywords{Large language models, Semantic caching, Edge-cloud computing, Offline-first, Warehouse management systems, Natural language interfaces}
+
+\maketitle
+
+%% ---------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+A warehouse management system (WMS) handles inbound, outbound, inventory and delivery data, and floor managers ask questions such as ``outbound value by customer last month'' or ``the carrier with the most delays this week'' many times a day. Answering these questions through menus and filter combinations requires knowledge of the system's structure, so a natural-language query interface is in high demand on the floor. Cloud-hosted large language models (LLMs) that translate natural language into SQL or a query specification have made such interfaces much easier to build.
+
+Logistics sites, however, have conditions that make reliance on a cloud LLM difficult. First, connectivity is unstable. Links drop or slow down inside large warehouses, at regional logistics parks and in moving vehicles, and cloud service outages or exhausted rate limits have the same effect. Second, the data keep changing. Inbound and outbound records accumulate by the minute, and master data such as items and business partners are added at any time. Third, questions of the same kind recur. Most questions on the floor fall into a small number of analysis types (combinations of dataset, grouping and measure) in which only the period and the target change.
+
+The standard way to reuse repeated queries is a semantic cache. GPTCache~\cite{gptcache}, MeanCache~\cite{meancache} and vCache~\cite{vcache} return a previous answer when the embedding of a new question is close to that of a cached one, reducing LLM calls. Such a cache also works when the network is down, but on business data it is wrong for two reasons. ``Outbound value last month'' and ``outbound value this month'' have very close embeddings but different answers, and even for an identical question a stored answer becomes stale once the data change.
+
+This paper changes what is cached from the answer to the \emph{query specification}. The LLM's only job is to turn natural language into a specification of which dataset to use, what to group by and what to aggregate; the numbers are always computed by a local query tool on current data. As long as the cached interpretation is right, the result stays right when the data change. The period and the targets (items, partners) are re-read by rules on every question, so they are removed from the cache key, and only the slots the rules cannot fix are taken from the cache.
+
+The design maps directly onto the semantics of React Query (TanStack Query), which manages server state in web front ends: stale-while-revalidate~\cite{rfc5861}, which answers from the cache and verifies in the background; invalidation, which removes related entries when master data change; and the mutation queue, which pauses write requests while offline and resends them on reconnection. This paper applies that mapping to the LLM interpretation layer.
+
+Using query intent as a cache key~\cite{scolap} and verifying cached responses asynchronously~\cite{krites} have been reported recently. The contributions of this paper are fourfold.
+\begin{enumerate}
+\item \textbf{Offline operation.} A design that answers natural-language queries with only the query-specification cache and a local query tool when the cloud LLM is unreachable, and that holds with an explanation instead of guessing when confidence is low.
+\item \textbf{Handling data and master-data changes.} Results are recomputed on local data every time, and rules invalidate the affected interpretation entries when items, partners or the schema change, a problem left as future work in~\cite{scolap}.
+\item \textbf{Offline queue for write commands.} Commands that change data, such as registrations and cancellations, are queued while offline and executed one by one after user re-confirmation on reconnection.
+\item \textbf{Empirical evaluation.} On a working WMS implementation, a 30-day usage log and a 600-question test set are used to simulate network outages and compare the design with an answer cache, rule-based processing, a local small LLM and a cloud LLM. Code, data and test sets are publicly available.
+\end{enumerate}
+
+Section~\ref{sec:related} reviews related work and Section~\ref{sec:problem} defines the problem. Section~\ref{sec:design} presents the design and Section~\ref{sec:impl} the implementation. Section~\ref{sec:setup} describes the experimental setup and Section~\ref{sec:results} the results. Section~\ref{sec:discussion} discusses limitations and scope, and Section~\ref{sec:conclusion} concludes.
+
+%% ---------------------------------------------------------------
+\section{Related work}\label{sec:related}
+
+\subsection{Semantic caching}
+GPTCache~\cite{gptcache} is an open-source system that reuses previous LLM responses by nearest-neighbour search over question embeddings and has become the reference point for semantic caching. MeanCache~\cite{meancache} places the cache on the user's device and improves the embedding model with federated learning. vCache~\cite{vcache} learns a per-prompt threshold instead of a fixed one and guarantees an upper bound on the error rate. All of them cache \emph{answers}, so they can return a wrong answer when only the period or target of a question differs, and they must rely on a time-to-live (TTL) after the data change.
+
+Krites~\cite{krites} uses a two-tier structure of static and dynamic caches in which an LLM judge asynchronously verifies, off the response path, whether a cached response fits. The idea is the same as the stale-while-revalidate (SWR) revalidation in this paper, but the cached unit is an answer, and neither offline operation nor invalidation on data change is addressed.
+
+\subsection{Caching structured queries}
+Bindschaedler~\cite{scolap} uses an LLM to canonicalize OLAP queries into an intent signature (measures, grouping, filters, period) that serves as a cache key for reusing results, and reports an 82\% hit rate. Using the query specification as the key makes it the closest work to this paper, but because it caches results, they become stale when the data are updated, and their invalidation is left as future work. Agentic Plan Caching~\cite{apc} caches templates of agent execution plans and reduces cost by 50\% and latency by 27\%. In industry, retrieving SQL templates whose value positions are left blank by embedding search has been reported~\cite{awstext2sql}. None of these works addresses network disconnection.
+
+\subsection{Edge--cloud LLM routing}
+Hybrid LLM~\cite{hybridllm} and RouteLLM~\cite{routellm} reduce cost by sending each question to either a small or a large model according to its difficulty. Both assume that the two models are always available. Feretzakis and Papaspyridis~\cite{feretzakis} divide connectivity into levels and propose a trust framework in which, offline, the system chooses among an answer, a conditional answer and a justified abstention. The holding criterion in this paper follows that classification.
+
+\subsection{Semantic parsing and natural language data interfaces}
+Semantic parsing, which maps natural language to logical forms or SQL, is a long-standing research topic. Berant and Liang~\cite{berant2014} parse through paraphrase relations between canonical utterances of fixed logical forms and the input, and Overnight~\cite{overnight} builds training data quickly by generating canonical utterances from a grammar and having people paraphrase them. The construction of the test set in this paper (per-intent phrasing templates) follows the same idea as Overnight. Since Spider~\cite{spider}, text-to-SQL research has moved to LLMs.
+
+\subsection{Offline-first design}
+Local-first software~\cite{localfirst} sets out design principles that keep data on the user's device and treat the network as optional. RFC~5861~\cite{rfc5861} defines stale-while-revalidate for HTTP caches, returning a stale response first and refreshing it in the background, and TanStack Query~\cite{tanstack} applies it to front-end server-state management. This paper carries these principles over to the LLM interpretation layer.
+
+\begin{table*}[t]
+\caption{Comparison with prior work}\label{tab:related}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llllll}
+\toprule
+Work & Cached unit & Async.\ verification & Invalidation on data change & Offline operation & Write commands \\
+\midrule
+GPTCache~\cite{gptcache}, MeanCache~\cite{meancache} & Answer & No & No (TTL) & No & No \\
+vCache~\cite{vcache} & Answer & No & No & No & No \\
+Krites~\cite{krites} & Answer & Yes & No (TTL) & No & No \\
+Agentic Plan Caching~\cite{apc} & Plan & No & No & No & No \\
+SC-OLAP~\cite{scolap} & Intent signature $\rightarrow$ result & No & Future work & No & No \\
+\textbf{This paper} & Query spec.\ (result recomputed locally) & Yes (SWR) & Yes (master data) & Yes & Yes (queue + confirm) \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+%% ---------------------------------------------------------------
+\section{Problem definition}\label{sec:problem}
+
+\subsection{Query specification}
+An analytic query is represented by the specification
+\begin{equation}
+s = (d, g, m, o, k, f, t),
+\end{equation}
+where
+\begin{itemize}
+\item $d \in \{\text{inbound}, \text{outbound}, \text{delivery}, \text{inventory}\}$ is the dataset;
+\item $g \in \{\text{date}, \text{month}, \text{weekday}, \text{supplier}, \text{customer}, \text{item}, \text{category}, \text{carrier}, \text{warehouse}, \text{status}, \text{total}\}$ is the grouping key;
+\item $m \in \{\text{count}, \text{quantity}, \text{amount}\}$ is the measure;
+\item $o \in \{\text{desc}, \text{asc}, \text{none}\}$ and $k \in \mathbb{N}$ are the sort order and the number of rows;
+\item $f$ is the target filter (supplier, customer, item, carrier, status);
+\item $t = [t_0, t_1]$ is the period.
+\end{itemize}
+The query tool $Q$ takes a specification and the current data $D$ and computes the result $Q(s, D)$. The LLM never produces numbers; it only plays the role of the interpretation function $\varphi(x) = s$ that turns a question $x$ into a specification.
+
+\subsection{Rule layer and open slots}
+Among the fields of a specification, the period $t$ and the targets $f$ appear literally in the sentence and can be fixed by rules (regular expressions and a master-data dictionary). The sort order and count can also be read by rules when phrased in standard forms such as ``top 5'' or ``the most''. The set of fields the rules cannot fix is called the open slots $N(x) \subseteq \{d, g, m\}$; the interpretation cache and the LLM fill only these slots. Fields fixed by rules take precedence over values from the cache or the LLM.
+
+\subsection{Interpretation cache versus answer cache}
+An \textbf{answer cache} stores the previous result $Q(s, D_{\text{old}})$ keyed by the question embedding $e(x)$. For a new question $x'$, if there is an entry with $\cos(e(x'), e(x)) \ge \tau$, it returns that result as is.
+
+An \textbf{interpretation cache} stores the values of the open slots $s|_N$ keyed by the embedding of the masked sentence $\tilde{x}$, in which target names and period expressions are replaced by generic words. It stores no results and computes $Q(s, D_{\text{now}})$ each time it answers.
+
+\subsection{Lookup outcome and metrics}
+A lookup in the interpretation cache has one of three outcomes depending on the similarity $\sigma$:
+\begin{itemize}
+\item \textbf{Hit}: $\sigma \ge \tau_{\text{hit}}$ and the candidate entry holds all open slots. The cached specification is executed.
+\item \textbf{Grey zone}: $\tau_{\text{low}} \le \sigma < \tau_{\text{hit}}$. Online, the system waits for the LLM; offline, it holds.
+\item \textbf{Miss}: $\sigma < \tau_{\text{low}}$.
+\end{itemize}
+
+Evaluation is done at the answer level. An answer is correct if the result the system returns equals the result of executing the reference specification on the same data. The following metrics are used:
+\begin{itemize}
+\item \textbf{Accuracy}: the share of all questions answered correctly;
+\item \textbf{Answer rate}: the share of questions answered rather than held;
+\item \textbf{Answer precision}: the share of answered questions that are correct;
+\item \textbf{Wrong answers}: the number of questions answered incorrectly. In a business system a wrong answer is more dangerous than a hold, so this is treated as the most important safety metric.
+\end{itemize}
+
+%% ---------------------------------------------------------------
+\section{Proposed design}\label{sec:design}
+
+\subsection{Overall flow}
+Figure~\ref{fig:flow} shows the query-processing flow.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.92\linewidth}{\small\centering [Figure 1 to be drawn] Question $\rightarrow$ slot extraction and masking $\rightarrow$ rule fixing $\rightarrow$ if open slots remain, interpretation-cache lookup $\rightarrow$ (online) on a hit execute immediately and reinterpret with the cloud LLM in the background; on a miss interpret with the cloud LLM and store / (offline) on a hit execute, otherwise local LLM or hold $\rightarrow$ query tool computes on local data $\rightarrow$ answer}}
+\caption{Query-processing flow}\label{fig:flow}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Slot extraction and masking.} Item, partner and carrier names and date expressions are found with the master-data dictionary and replaced by generic words (e.g.\ ``part'', ``partner'').
+\item \textbf{Rule fixing.} Regular expressions fix only the certain values among dataset, grouping, measure, sort order, count and period.
+\item \textbf{Filling open slots.} If open slots remain, the interpretation cache is queried. The cache key is the masked sentence with period expressions masked once more. Thus ``inbound quantity of Daesung Parts last month'' and ``inbound quantity of Sejin Filter this week'' share the same key.
+\item \textbf{Execution.} The rule-fixed values, the cache (or LLM) values and defaults are merged into a specification, and the query tool computes the result on local data.
+\end{enumerate}
+
+\subsection{Stale-while-revalidate revalidation}
+When the cache hits while online, the system answers immediately with the cached specification and sends the same question to the cloud LLM for reinterpretation. If the two interpretations agree, only the entry's verification time is updated. If they differ, the entry is overwritten with the cloud interpretation, the disagreement count is recorded, and the user is told that the stored interpretation has been corrected. The user receives an answer without delay thanks to the cache, and the cache converges to the cloud interpretation with use. Entries whose last verification is older than a set period (staleTime, 7 days by default) are marked stale and moved forward in the revalidation order.
+
+\subsection{Invalidation}
+Because the interpretation cache stores no results, it needs no invalidation when inbound and outbound data change. This is the key difference from an answer cache. Invalidation is needed in two cases:
+\begin{itemize}
+\item \textbf{New master data.} When a new item or partner is created, some entries may have entered the key unmasked because the name was not in the dictionary before. Entries whose key sentence contains the new name are deleted.
+\item \textbf{Schema change.} When the definitions of datasets, groupings or measures change, the schema version is incremented and all entries with a different version are deleted.
+\end{itemize}
+
+\subsection{Holding criterion}
+When a grey-zone or miss outcome occurs offline, there are two options. One is to report that the evidence is insufficient and hold until connectivity returns; the other is to answer with rule-fixed values and defaults. The former reduces wrong answers and the latter raises the answer rate. Held queries are processed again automatically on reconnection. This paper evaluates both (P1 and P1d).
+
+\subsection{Queue for write commands}
+Commands that change data, such as registering an inbound receipt or cancelling an outbound order, already pass through a user confirmation step. When the user confirms offline, the intent and slots are placed in a queue instead of executing the command, and a queue number is returned. On reconnection, each queued command is shown again on the confirmation screen and only those the user confirms are executed. Because another user may have changed the same data while the device was offline, re-confirmation was chosen over automatic resending.
+
+\subsection{Mapping to React Query}
+Table~\ref{tab:rq} maps React Query concepts to their roles in the interpretation cache.
+
+\begin{table}[t]
+\caption{React Query concepts and their roles in the interpretation cache}\label{tab:rq}
+\footnotesize
+\begin{tabular}{p{0.33\linewidth}p{0.58\linewidth}}
+\toprule
+React Query concept & Role in the interpretation cache \\
+\midrule
+queryKey & Embedding of the masked, period-masked sentence \\
+Cache lookup & Nearest-neighbour search + check that the entry holds the open slots \\
+stale-while-revalidate & Answer immediately from the cached interpretation; when online, the cloud LLM reinterprets in the background \\
+staleTime & Trust period of an entry after verification (7 days by default) \\
+invalidateQueries & Invalidate related entries on new master data or schema change \\
+Mutation pause and resume & Offline queue for write commands + re-confirmation on reconnection \\
+gcTime & Least-recently-used cleanup with an entry limit (5,000 by default) \\
+persistQueryClient & Persisted in IndexedDB across sessions \\
+\botrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------
+\section{Implementation}\label{sec:impl}
+
+The design was added to an existing browser-based WMS agent. It runs in the browser without a server, and the code is in a public repository (gabkeunc-sys/wms-agent-cache).
+\begin{itemize}
+\item \textbf{Embedding model.} A Korean fine-tuned version of multilingual-e5-small~\cite{e5} (384 dimensions, int8 quantized, 129\,MB) runs on ONNX Runtime. The same code runs in the browser (web worker) and in the Node measurement tools. On Node, embedding one sentence took 4.3\,ms at the median and 8.7\,ms at the 90th percentile (Intel Xeon 2.3\,GHz, 4 cores).
+\item \textbf{Interpretation cache.} Nearest-neighbour search is a linear scan; one lookup over 5,000 entries took 3.2\,ms. An entry consists of a 384-dimensional vector and three specification fields, about 1.6\,KB, so the 5,000-entry limit amounts to about 8\,MB. Entries are stored in IndexedDB.
+\item \textbf{Thresholds.} $\tau_{\text{hit}} = 0.93$ and $\tau_{\text{low}} = 0.86$ by default.
+\item \textbf{Local LLM.} Qwen3.5-0.8B (4-bit quantized, about 470--550\,MB) runs on WebGPU. It is an optional path that fills open slots offline when the cache misses. The runtime libraries (Transformers.js 4.3.2, ONNX Runtime Web) and the weights (q4, q4f16) are included in the repository; to meet GitHub's file size limit, the weights are split into 90\,MB chunks that the worker concatenates when loading. No external model hub or CDN is required.
+\item \textbf{Cloud LLM.} Claude Sonnet 5.5 (claude-sonnet-5-5) fills open slots through tool calls (Anthropic Messages API). An environment variable switches the provider to an OpenAI model. The browser application calls an HTTP endpoint with the same function.
+\item \textbf{Outage emulation.} Independently of the browser's online state, an experimental toggle and a URL parameter emulate loss of the cloud connection.
+\end{itemize}
+
+The data represent about four months (2026-07-31 to 2026-12-01) of a fictitious third-party logistics (3PL) centre for automotive parts: 613 inbound, 788 outbound, 738 delivery and 86 inventory records, with 48 items, 15 suppliers, 25 customers and 5 carriers.
+
+%% ---------------------------------------------------------------
+\section{Experimental setup}\label{sec:setup}
+
+\subsection{Test sets}
+Thirty-five query intents were defined, each with five or six phrasing templates. An intent is determined by a combination of dataset, grouping, measure and sort order and by target filters, and carries a reference specification. Sentences were generated by filling the templates with 12 period expressions, 3 counts and master-data names. Of the 35 intents, 25 (seen) appear in the usage log and 10 (unseen) never do. For seen intents, templates 0--2 are used for the log and S1, and templates 3--5 only for S2.
+
+\begin{table*}[t]
+\caption{Test sets}\label{tab:testsets}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrrr}
+\toprule
+Split & Content & Questions & With open slots & Rule-error questions \\
+\midrule
+Usage log & 30 days $\times$ 50 queries/day; fills the cache before the outage & 1,500 (850 distinct) & 414 & 91 \\
+S1 seen phrasings & Same templates as the log; different periods, targets, counts & 150 & 44 & 7 \\
+S2 unseen paraphrases & Same intents; templates absent from the log & 200 & 200 & 80 \\
+S3 unseen combinations & Intents absent from the log & 150 & 83 & 45 \\
+S4 after change & New master-data names (50); log questions after a data update (50) & 100 & 52 & 15 \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+``Rule-error questions'' are those in which a field fixed by the rules (mainly sort order and count) differs from the reference. Because rule-fixed values take precedence over the cache and the LLM, these questions cannot be answered correctly under any condition. For example, in ``top 10 items shipped the most'' phrased colloquially, the rules fail to read the sort order and drop the count of 10.
+
+S4 is evaluated after the data are changed just before the outage. Two suppliers, two customers, two items and one carrier were added; 60 inbound and 90 outbound records with their deliveries were added over the last eight days; and about 30\% of the inventory was changed.
+
+\subsection{Conditions}
+Table~\ref{tab:conditions} lists the conditions compared in the offline state.
+
+\begin{table}[t]
+\caption{Conditions (offline state)}\label{tab:conditions}
+\footnotesize
+\begin{tabular}{p{0.27\linewidth}p{0.64\linewidth}}
+\toprule
+Condition & Description \\
+\midrule
+B1 Rules only & Rules fix what they can; open slots take defaults \\
+B2 Answer cache & GPTCache-style. Returns the answer (on pre-outage data) of the log question whose raw-sentence embedding is closest; holds if similarity is below $\tau_{\text{hit}}$ \\
+B3 Local small LLM & Rules + Qwen3.5-0.8B fills open slots \\
+P1 Spec.\ cache & Interpretation cache filled from the log; holds unless it hits \\
+P1d Spec.\ cache + defaults & As P1, but answers with defaults instead of holding \\
+P2 Spec.\ cache + prefill & P1 plus prefill with 200 sentences generated from the templates of seen intents \\
+P2L & P2 + the local LLM fills open slots on a cache miss (no holding) \\
+UB Upper bound & With the network up, the cloud LLM (Claude Sonnet 5.5) interprets all open slots \\
+\botrule
+\end{tabular}
+\end{table}
+
+When filling the cache from the log, the cloud LLM was assumed to return the reference specification (oracle assumption). An option to fill the cache with actual cloud interpretations (\texttt{--cloud-fill}) is implemented, and its results will be reported in a follow-up run.
+
+\subsection{Outage simulation}
+The usage log was replayed day by day to fill the cache, and the network was assumed to fail on day 7, 14 and 30, at which point S1--S4 were processed. Correctness is judged at the result level: the predicted and reference specifications are executed on the same data, and the answer is correct if all result rows (group keys and values) are identical. The 95\% confidence interval of accuracy was obtained by question-level bootstrap (1,000 resamples), and differences between two conditions were tested with McNemar's exact test.
+
+%% ---------------------------------------------------------------
+\section{Results}\label{sec:results}
+
+\subsection{Overall results}
+
+\begin{table*}[t]
+\caption{Results by condition on day 30 of the outage (all 600 questions)}\label{tab:overall}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrr}
+\toprule
+Condition & Accuracy (95\% CI) & Answer rate & Answer precision & Wrong & Held \\
+\midrule
+B1 Rules only & 46.8\% (42.7--50.7) & 100\% & 46.8\% & 319 & 0 \\
+B2 Answer cache & 6.5\% (4.7--8.5) & 23.8\% & 27.3\% & 104 & 457 \\
+B3 Local small LLM (Qwen3.5-0.8B) & 58.2\% (53.8--62.5) & 100\% & 58.2\% & 251 & 0 \\
+P1 Spec.\ cache & 44.2\% (40.2--48.3) & 48.0\% & 92.0\% & 23 & 312 \\
+P1d Spec.\ cache + defaults & 52.0\% (47.7--56.0) & 100\% & 52.0\% & 288 & 0 \\
+P2 Spec.\ cache + prefill & 44.3\% (40.3--48.5) & 48.2\% & 92.0\% & 23 & 311 \\
+P2L Spec.\ cache + local LLM & 61.2\% (57.2--65.3) & 100\% & 61.2\% & 233 & 0 \\
+UB Cloud upper bound (Claude Sonnet 5.5, online) & 77.3\% (74.0--80.7) & 100\% & 77.3\% & 136 & 0 \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+Table~\ref{tab:overall} reveals five findings.
+
+First, \textbf{the answer cache was almost unusable for business queries.} B2 got 104 of its 143 answered questions wrong (answer precision 27.3\%). Questions that differ only in period or target have close embeddings, so it returned answers to other questions. Compared with P2, 232 questions were answered correctly only by P2 and 5 only by B2 (McNemar $p < 10^{-60}$).
+
+Second, \textbf{the specification cache was accurate when it answered.} P1 and P2 answered 92.0\% of their answered questions correctly, with 23 wrong answers. Of these 23, 14 were questions without open slots and came from rule-layer errors (Section~\ref{sec:setup}). B1, which uses rules only, answers every question but has an answer precision of 46.8\% and 319 wrong answers.
+
+Third, \textbf{using defaults instead of holding (P1d) gave the highest accuracy among the cache-only conditions.} P1d answered 31 more questions correctly than B1 and got none wrong that B1 got right (McNemar $p < 10^{-8}$). The cache only added correct interpretations and never spoiled a rule-based answer. On the other hand, P1d answers questions unknown to the cache with defaults, yielding 288 wrong answers. Where wrong answers are costly, holding as in P1 and P2 is appropriate; where the answer rate matters, P1d is.
+
+Fourth, the specification cache was more precise on the questions it answered than the cloud upper bound. UB, in which Claude Sonnet 5.5 interpreted the open slots with the network up, answered all 600 questions, 77.3\% correctly (95\% CI 74.0--80.7), with 136 wrong answers. P2 held about half of the questions but reached an answer precision of 92.0\%, above UB's 77.3\%. The gap between the specification cache and UB was largest on unseen paraphrases (S2) and unseen combinations (S3) (Table~\ref{tab:splits}).
+
+Fifth, the local small LLM fills the answer rate but with low accuracy. B3, in which Qwen3.5-0.8B fills open slots, answered every question with 58.2\% accuracy, but of the 379 questions whose open slots the LLM filled, only 142 (37.5\%) were correct. P2L, which adds the local LLM to the specification cache, reached 61.2\%, the highest accuracy among offline conditions; it answered 18 more questions correctly than B3, and no question was answered correctly by B3 alone. However, the local LLM filled the 311 questions P2 held and got only 101 (32.5\%) right, so wrong answers rose from 23 to 233. Where wrong answers are costly, the local LLM's output should be presented as an ``estimate'' rather than a confirmed answer. UB does not depend on the outage, so its results are identical on days 7, 14 and 30.
+
+\subsection{Results by split}
+
+\begin{table*}[t]
+\caption{Accuracy (answer rate) by split on day 30 of the outage}\label{tab:splits}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccccc}
+\toprule
+Condition & S1 seen phrasings & S2 unseen paraphrases & S3 unseen combinations & S4 new names & S4 data update \\
+\midrule
+B1 & 78.7\% (100\%) & 17.0\% (100\%) & 41.3\% (100\%) & 50.0\% (100\%) & 84.0\% (100\%) \\
+B2 & 10.7\% (55\%) & 2.0\% (2\%) & 0.0\% (4\%) & 0.0\% (0\%) & 38.0\% (100\%) \\
+B3 & 88.0\% (100\%) & 34.5\% (100\%) & 52.0\% (100\%) & 58.0\% (100\%) & 82.0\% (100\%) \\
+P1 & 94.0\% (99\%) & 0.0\% (1\%) & 38.0\% (45\%) & 42.0\% (42\%) & 92.0\% (100\%) \\
+P1d & 94.0\% (100\%) & 17.0\% (100\%) & 41.3\% (100\%) & 58.0\% (100\%) & 92.0\% (100\%) \\
+P2 & 94.7\% (99\%) & 0.0\% (1\%) & 38.0\% (45\%) & 42.0\% (42\%) & 92.0\% (100\%) \\
+P2L & 95.3\% (100\%) & 34.5\% (100\%) & 52.0\% (100\%) & 62.0\% (100\%) & 92.0\% (100\%) \\
+UB & 94.7\% (100\%) & 63.0\% (100\%) & 71.3\% (100\%) & 88.0\% (100\%) & 90.0\% (100\%) \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+\begin{itemize}
+\item \textbf{S1 (seen phrasings).} The specification cache answered more than 94\% correctly even when the combination of period, target and count was new, because period and target are masked in the cache key. B2 reached 10.7\%.
+\item \textbf{S4 data update.} When the same questions as in the log were asked after the data changed, the specification cache answered 92\% correctly and the answer cache 38\%. The answer cache found the identical question (answer rate 100\%), but its answer was stale. This is the key difference argued in this paper.
+\item \textbf{S4 new names.} For questions containing newly added supplier and item names, the specification cache found existing entries through keys in which the new names were masked as generic words. Every question it answered was correct (no wrong answers). B2 answered none.
+\item \textbf{S3 (unseen combinations).} For intents absent from the log, the specification cache held all 83 questions with open slots and never answered with a wrong entry. The 10 wrong answers among answered questions (those without open slots) all came from the rule layer.
+\item \textbf{S2 (unseen paraphrases).} This is the largest weakness of the specification cache. Of 200 questions phrased with templates absent from the log, it held 198. On the same questions, the local LLM path (P2L) reached 34.5\% and the cloud upper bound 63.0\%. Even for the same intent, the embedding similarity between ``top-5 sellers by volume'' and ``top 5 items by outbound quantity'' did not reach $\tau_{\text{hit}}$. Section~\ref{sec:discussion} discusses alternatives.
+\end{itemize}
+
+\subsection{Effect of usage period}
+
+\begin{table}[t]
+\caption{Accuracy / answer precision by outage day}\label{tab:days}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Condition & Day 7 & Day 14 & Day 30 \\
+\midrule
+B1 & 46.8 / 46.8 & 46.8 / 46.8 & 46.8 / 46.8 \\
+B2 & 2.0 / 19.4 & 4.2 / 23.4 & 6.5 / 27.3 \\
+B3 & 58.2 / 58.2 & 58.2 / 58.2 & 58.2 / 58.2 \\
+P1 & 42.8 / 92.8 & 44.0 / 92.0 & 44.2 / 92.0 \\
+P1d & 50.8 / 50.8 & 51.8 / 51.8 & 52.0 / 52.0 \\
+P2 & 44.0 / 92.0 & 44.2 / 92.0 & 44.3 / 92.0 \\
+P2L & 61.2 / 61.2 & 61.2 / 61.2 & 61.2 / 61.2 \\
+UB & 77.3 / 77.3 & 77.3 / 77.3 & 77.3 / 77.3 \\
+\botrule
+\end{tabular}
+\footnotetext{Values in \%.}
+\end{table}
+
+The specification cache came close to its day-30 performance after only seven days of use (Table~\ref{tab:days}; Figure~2 to be drawn). The number of cache entries for P1 was 51 on day 7, 66 on day 14 and 73 on day 30, showing that recurring analysis types are few. Prefill (P2) raised day-7 accuracy by 1.2 percentage points, and the effect diminished as the usage period grew. The answer cache's answer rate rose with the usage period, but most of the added answers were wrong.
+
+\subsection{Accuracy and answer rate versus threshold}
+
+\begin{table*}[t]
+\caption{Results by $\tau_{\text{hit}}$ on day 30 of the outage}\label{tab:tau}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrr}
+\toprule
+$\tau_{\text{hit}}$ & P2 accuracy & P2 answer rate & P2 precision & B2 accuracy & B2 answer rate & B2 precision \\
+\midrule
+0.80 & 51.3\% & 63.7\% & 80.6\% & 14.3\% & 58.5\% & 24.5\% \\
+0.84 & 50.0\% & 58.2\% & 86.0\% & 12.2\% & 46.3\% & 26.3\% \\
+0.88 & 47.8\% & 52.3\% & 91.4\% & 10.0\% & 37.2\% & 26.9\% \\
+0.92 & 45.0\% & 49.0\% & 91.8\% & 7.5\% & 26.3\% & 28.5\% \\
+0.96 & 44.2\% & 47.7\% & 92.7\% & 3.2\% & 10.3\% & 30.6\% \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+Lowering $\tau_{\text{hit}}$ to 0.80 raises P2's answer rate to 64\% and lowers its precision to 81\% (Table~\ref{tab:tau}; Figure~4, answer rate versus precision for P2 and B2, to be drawn). At no threshold did B2's precision exceed 31\%. The problem of the answer cache is not solved by tuning the threshold; it stems from caching answers.
+
+\subsection{Cost and latency}
+Offline, the additional latency of the specification-cache path is one embedding (median 4.3\,ms) plus a cache lookup (3.2\,ms for 5,000 entries), under 10\,ms in total. After 30 days of use, the cache held 73--76 entries, about 120\,KB. Online, cloud LLM calls for cache hits can be removed from the response path. Cloud interpretation latency and the call reduction rate will be measured and reported together with the UB condition.
+
+%% ---------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Unseen paraphrases (S2)}
+The specification cache rarely found questions expressing the same intent in different words. There are two causes: the cache key depends on a single sentence embedding, and the usage log contained only three templates per intent. Alternatives are as follows.
+\begin{itemize}
+\item \textbf{LLM paraphrase prefill.} While online, the cloud LLM generates several paraphrases for each cache entry and stores them with the same specification. P2 in this paper prefilled only with templates from the intent list; experiments with LLM paraphrases are future work.
+\item \textbf{Local small LLM fallback (P2L).} On a cache miss, the local LLM fills the open slots. Accuracy rose from 44.3\% to 61.2\%, but the local LLM's precision on cache-miss questions was 32.5\% and wrong answers rose from 23 to 233 (Section~\ref{sec:results}). A mechanism that marks the local LLM's output as an estimate or filters it by confidence is needed.
+\item \textbf{Per-entry thresholds.} Learning a threshold per entry, as in vCache~\cite{vcache}, would let entries with a clear intent hit at lower similarity.
+\end{itemize}
+
+\subsection{Limits of the rule layer}
+A substantial share of all wrong answers came from the rule layer rather than the cache. The rules missed the sort order and count in non-standard phrasings such as ``10 items shipped a lot'' or ``most-bought items'', and because rule-fixed values take precedence over the cache, these errors could not be corrected. Sort order and count should also be stored in cache entries, with the precedence adjusted according to the rules' confidence.
+
+\subsection{Assumptions and threats to validity}
+\begin{itemize}
+\item \textbf{Oracle assumption.} The cloud interpretations that filled the cache were assumed correct. Errors of a real cloud LLM are reduced by SWR revalidation but not eliminated, so results with caches filled by actual interpretations should be reported as well.
+\item \textbf{Template-generated sentences.} All test sentences came from templates. Part of S2 should be replaced with human-written sentences to reflect real variation in phrasing.
+\item \textbf{Synthetic data.} The data are synthetic, imitating the distribution of a real centre. The degree to which analysis types recur may differ on real sites.
+\item \textbf{Local data assumption.} The design assumes that the queried data are on the device. In systems where data reside only on a server, offline queries are limited to the data as of the last synchronization.
+\end{itemize}
+
+\subsection{Extension to other business domains}
+The design presupposes that queries can be expressed as a small number of structured specifications and that results can be computed locally. This holds broadly for aggregation-centred business systems such as manufacturing execution systems (MES), sales management and equipment maintenance history.
+
+%% ---------------------------------------------------------------
+\section{Conclusion}\label{sec:conclusion}
+
+This paper proposed a design that caches query specifications instead of answers and recomputes results locally, so that business systems relying on a cloud LLM can process natural-language queries through network outages and data changes. By mapping React Query's stale-while-revalidate, invalidation and mutation queue onto the LLM interpretation layer, offline operation, master-data invalidation and a write-command queue were combined in a single structure.
+
+In a WMS outage simulation, the proposed design answered about 92\% of its answered queries correctly, and 92\% of repeated questions after the data changed. Under the same conditions the answer cache reached 27.3\% and 38\%, respectively, and the answer precision of the online cloud LLM was 77.3\%. Adding a local small LLM raises offline accuracy to 61.2\% but also increases wrong answers. The variant that answers unknown questions with defaults added 31 correct answers over the rule-based approach without adding wrong ones. On the other hand, the design handled unseen paraphrases poorly; LLM paraphrase prefill and confidence assessment of local LLM outputs are left for future work.
+
+%% ---------------------------------------------------------------
+\backmatter
+
+\bmhead{Acknowledgements}
+Not applicable.
+
+\section*{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding} Not applicable.
+\item \textbf{Conflict of interest} The author declares no competing interests.
+\item \textbf{Ethics approval and consent to participate} Not applicable. The study involves no human participants and uses only synthetic data.
+\item \textbf{Consent for publication} Not applicable.
+\item \textbf{Data availability} The code, synthetic data, test sets, experiment scripts and results are publicly available at \url{https://github.com/gabkeunc-sys/wms-agent-cache}. The embedding model, the local LLM weights (Qwen3.5-0.8B ONNX q4 and q4f16) and the runtime libraries (Transformers.js 4.3.2, ONNX Runtime Web) are included in the repository, so the experiments can be reproduced with the same versions without an external model hub.
+\item \textbf{Code availability} Experiments are reproduced with \texttt{node tools/experiment/run.mjs}; the UB condition requires the \texttt{--cloud} option and an Anthropic API key (\texttt{ANTHROPIC\_API\_KEY}).
+\item \textbf{Author contribution} G.C.\ conceived the study, implemented the system, conducted the experiments and wrote the manuscript.
+\end{itemize}
+
+\bibliography{references}
+
+\end{document}
