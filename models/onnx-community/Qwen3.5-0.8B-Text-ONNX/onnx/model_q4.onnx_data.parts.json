@@ -1,0 +1,30 @@
+{
+ "file": "model_q4.onnx_data",
+ "size": 550764544,
+ "parts": [
+  {
+   "file": "model_q4.onnx_data.part0",
+   "size": 94371840
+  },
+  {
+   "file": "model_q4.onnx_data.part1",
+   "size": 94371840
+  },
+  {
+   "file": "model_q4.onnx_data.part2",
+   "size": 94371840
+  },
+  {
+   "file": "model_q4.onnx_data.part3",
+   "size": 94371840
+  },
+  {
+   "file": "model_q4.onnx_data.part4",
+   "size": 94371840
+  },
+  {
+   "file": "model_q4.onnx_data.part5",
+   "size": 78905344
+  }
+ ]
+}

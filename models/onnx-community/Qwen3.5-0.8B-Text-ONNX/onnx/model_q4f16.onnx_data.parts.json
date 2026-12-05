@@ -1,0 +1,26 @@
+{
+ "file": "model_q4f16.onnx_data",
+ "size": 469331968,
+ "parts": [
+  {
+   "file": "model_q4f16.onnx_data.part0",
+   "size": 94371840
+  },
+  {
+   "file": "model_q4f16.onnx_data.part1",
+   "size": 94371840
+  },
+  {
+   "file": "model_q4f16.onnx_data.part2",
+   "size": 94371840
+  },
+  {
+   "file": "model_q4f16.onnx_data.part3",
+   "size": 94371840
+  },
+  {
+   "file": "model_q4f16.onnx_data.part4",
+   "size": 91844608
+  }
+ ]
+}
