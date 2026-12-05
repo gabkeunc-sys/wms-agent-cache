@@ -1,0 +1,74 @@
+[
+ {
+  "id": "kimms",
+  "name": "김민수",
+  "title": "대리",
+  "dept": "운영팀",
+  "center": "PT1",
+  "role": "운영관리",
+  "phone": "010-0000-1101"
+ },
+ {
+  "id": "leesy",
+  "name": "이서연",
+  "title": "주임",
+  "dept": "입고팀",
+  "center": "PT1",
+  "role": "입고담당",
+  "phone": "010-0000-1102"
+ },
+ {
+  "id": "parkjh",
+  "name": "박지훈",
+  "title": "과장",
+  "dept": "재고관리팀",
+  "center": "PT1",
+  "role": "재고담당",
+  "phone": "010-0000-1103"
+ },
+ {
+  "id": "choiyj",
+  "name": "최유진",
+  "title": "대리",
+  "dept": "출고팀",
+  "center": "PT1",
+  "role": "출고담당",
+  "phone": "010-0000-1104"
+ },
+ {
+  "id": "jeonghn",
+  "name": "정하늘",
+  "title": "사원",
+  "dept": "배송관리팀",
+  "center": "PT1",
+  "role": "배송담당",
+  "phone": "010-0000-1105"
+ },
+ {
+  "id": "handy",
+  "name": "한도윤",
+  "title": "센터장",
+  "dept": "평택 1센터",
+  "center": "PT1",
+  "role": "관리자",
+  "phone": "010-0000-1100"
+ },
+ {
+  "id": "ohsr",
+  "name": "오세린",
+  "title": "센터장",
+  "dept": "이천 2센터",
+  "center": "IC2",
+  "role": "관리자",
+  "phone": "010-0000-2100"
+ },
+ {
+  "id": "yoonjw",
+  "name": "윤재원",
+  "title": "주임",
+  "dept": "운영팀",
+  "center": "IC2",
+  "role": "운영관리",
+  "phone": "010-0000-2101"
+ }
+]

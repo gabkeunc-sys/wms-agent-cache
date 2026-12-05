@@ -1,0 +1,42 @@
+[
+ {
+  "code": "T01",
+  "name": "갑코딩익스프레스",
+  "type": "자사 배송",
+  "coverage": "수도권",
+  "tel": "1600-0001",
+  "waybillPrefix": "1"
+ },
+ {
+  "code": "T02",
+  "name": "한길로지스",
+  "type": "간선 운송",
+  "coverage": "전국",
+  "tel": "1600-0002",
+  "waybillPrefix": "2"
+ },
+ {
+  "code": "T03",
+  "name": "빠른물류",
+  "type": "택배",
+  "coverage": "전국",
+  "tel": "1600-0003",
+  "waybillPrefix": "4"
+ },
+ {
+  "code": "T04",
+  "name": "새벽택배",
+  "type": "택배",
+  "coverage": "수도권·충청",
+  "tel": "1600-0004",
+  "waybillPrefix": "5"
+ },
+ {
+  "code": "T05",
+  "name": "대로운송",
+  "type": "화물",
+  "coverage": "전국",
+  "tel": "1600-0005",
+  "waybillPrefix": "7"
+ }
+]

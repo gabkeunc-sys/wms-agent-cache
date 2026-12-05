@@ -1,0 +1,43 @@
+[
+ {
+  "code": "PT1",
+  "name": "평택 1센터",
+  "address": "경기도 평택시 포승읍 물류단지로 100",
+  "manager": "한도윤",
+  "warehouses": [
+   {
+    "code": "A",
+    "name": "A창고",
+    "type": "상온 랙"
+   },
+   {
+    "code": "B",
+    "name": "B창고",
+    "type": "소형부품 선반"
+   },
+   {
+    "code": "C",
+    "name": "C창고",
+    "type": "중량물 랙"
+   }
+  ]
+ },
+ {
+  "code": "IC2",
+  "name": "이천 2센터",
+  "address": "경기도 이천시 마장면 유통로 55",
+  "manager": "오세린",
+  "warehouses": [
+   {
+    "code": "D",
+    "name": "D창고",
+    "type": "상온 랙"
+   },
+   {
+    "code": "E",
+    "name": "E창고",
+    "type": "케미컬 전용"
+   }
+  ]
+ }
+]

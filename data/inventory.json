@@ -1,0 +1,862 @@
+[
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-04-04",
+  "item": "BP-1001",
+  "qty": 118,
+  "allocated": 0,
+  "lot": "L261011-13",
+  "inDate": "2026-09-17"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-03-04",
+  "item": "BP-1001",
+  "qty": 79,
+  "allocated": 0,
+  "lot": "L260929-20",
+  "inDate": "2026-08-30"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-01-01",
+  "item": "BP-1002",
+  "qty": 270,
+  "allocated": 0,
+  "lot": "L260923-03",
+  "inDate": "2026-08-30"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-01-03",
+  "item": "BP-1002",
+  "qty": 180,
+  "allocated": 9,
+  "lot": "L260919-03",
+  "inDate": "2026-11-03"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-05-01",
+  "item": "BP-1002",
+  "qty": 133,
+  "allocated": 0,
+  "lot": "L261119-15",
+  "inDate": "2026-10-23"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-04-01",
+  "item": "BD-1003",
+  "qty": 105,
+  "allocated": 10,
+  "lot": "L260923-04",
+  "inDate": "2026-10-08"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-05-04",
+  "item": "BD-1003",
+  "qty": 71,
+  "allocated": 0,
+  "lot": "L261029-05",
+  "inDate": "2026-10-26"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-04-03",
+  "item": "BF-1004",
+  "qty": 369,
+  "allocated": 0,
+  "lot": "L261014-10",
+  "inDate": "2026-09-10"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-02-03",
+  "item": "BS-1005",
+  "qty": 62,
+  "allocated": 0,
+  "lot": "L261122-19",
+  "inDate": "2026-10-02"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-05-03",
+  "item": "BS-1005",
+  "qty": 42,
+  "allocated": 4,
+  "lot": "L261027-18",
+  "inDate": "2026-10-22"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-04-02",
+  "item": "OF-2001",
+  "qty": 113,
+  "allocated": 16,
+  "lot": "L260910-09",
+  "inDate": "2026-10-12"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-03-03",
+  "item": "OF-2001",
+  "qty": 76,
+  "allocated": 0,
+  "lot": "L261101-14",
+  "inDate": "2026-10-27"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-03-02",
+  "item": "AF-2002",
+  "qty": 156,
+  "allocated": 23,
+  "lot": "L260920-10",
+  "inDate": "2026-09-17"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-02-03",
+  "item": "AF-2002",
+  "qty": 358,
+  "allocated": 0,
+  "lot": "L261020-15",
+  "inDate": "2026-10-12"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-02-02",
+  "item": "CF-2003",
+  "qty": 755,
+  "allocated": 75,
+  "lot": "L261030-09",
+  "inDate": "2026-10-21"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-03-01",
+  "item": "CF-2003",
+  "qty": 209,
+  "allocated": 0,
+  "lot": "L261017-11",
+  "inDate": "2026-11-05"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-05-04",
+  "item": "FF-2004",
+  "qty": 283,
+  "allocated": 0,
+  "lot": "L260918-16",
+  "inDate": "2026-09-16"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-06-01",
+  "item": "FF-2004",
+  "qty": 190,
+  "allocated": 19,
+  "lot": "L261004-19",
+  "inDate": "2026-10-22"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-04-04",
+  "item": "BT-3001",
+  "qty": 28,
+  "allocated": 0,
+  "lot": "L261026-02",
+  "inDate": "2026-11-24"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-02-02",
+  "item": "BT-3001",
+  "qty": 19,
+  "allocated": 1,
+  "lot": "L261122-16",
+  "inDate": "2026-11-06"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-04-01",
+  "item": "BT-3002",
+  "qty": 127,
+  "allocated": 6,
+  "lot": "L261018-05",
+  "inDate": "2026-09-30"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-05-03",
+  "item": "SP-3003",
+  "qty": 373,
+  "allocated": 0,
+  "lot": "L260925-11",
+  "inDate": "2026-11-10"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-01-01",
+  "item": "IC-3004",
+  "qty": 367,
+  "allocated": 0,
+  "lot": "L260907-07",
+  "inDate": "2026-10-26"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-04-04",
+  "item": "AL-3005",
+  "qty": 24,
+  "allocated": 1,
+  "lot": "L261125-13",
+  "inDate": "2026-10-03"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-05-03",
+  "item": "AL-3005",
+  "qty": 16,
+  "allocated": 0,
+  "lot": "L260919-09",
+  "inDate": "2026-10-11"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-02-04",
+  "item": "SM-3006",
+  "qty": 30,
+  "allocated": 4,
+  "lot": "L261118-01",
+  "inDate": "2026-10-27"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-02-03",
+  "item": "SM-3006",
+  "qty": 21,
+  "allocated": 3,
+  "lot": "L260912-14",
+  "inDate": "2026-11-15"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-01-04",
+  "item": "SM-3006",
+  "qty": 13,
+  "allocated": 0,
+  "lot": "L261107-08",
+  "inDate": "2026-11-17"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-03-02",
+  "item": "HL-4001",
+  "qty": 419,
+  "allocated": 62,
+  "lot": "L261125-15",
+  "inDate": "2026-09-23"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-06-01",
+  "item": "HL-4001",
+  "qty": 280,
+  "allocated": 28,
+  "lot": "L261102-13",
+  "inDate": "2026-11-13"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-01-03",
+  "item": "HL-4001",
+  "qty": 132,
+  "allocated": 0,
+  "lot": "L261001-16",
+  "inDate": "2026-10-29"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-04-02",
+  "item": "HL-4002",
+  "qty": 147,
+  "allocated": 14,
+  "lot": "L260926-07",
+  "inDate": "2026-10-26"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-03-01",
+  "item": "TL-4003",
+  "qty": 820,
+  "allocated": 41,
+  "lot": "L260902-13",
+  "inDate": "2026-11-08"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-04-03",
+  "item": "TL-4003",
+  "qty": 547,
+  "allocated": 54,
+  "lot": "L261123-07",
+  "inDate": "2026-09-15"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-02-04",
+  "item": "TL-4003",
+  "qty": 385,
+  "allocated": 0,
+  "lot": "L261013-17",
+  "inDate": "2026-11-23"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-05-03",
+  "item": "FL-4004",
+  "qty": 222,
+  "allocated": 22,
+  "lot": "L261117-08",
+  "inDate": "2026-09-23"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-05-01",
+  "item": "FL-4004",
+  "qty": 148,
+  "allocated": 7,
+  "lot": "L261123-12",
+  "inDate": "2026-08-30"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-01-04",
+  "item": "TB-5001",
+  "qty": 69,
+  "allocated": 0,
+  "lot": "L260910-03",
+  "inDate": "2026-09-28"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-06-03",
+  "item": "TB-5001",
+  "qty": 46,
+  "allocated": 4,
+  "lot": "L260921-08",
+  "inDate": "2026-10-07"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-01-02",
+  "item": "TB-5001",
+  "qty": 58,
+  "allocated": 0,
+  "lot": "L261016-03",
+  "inDate": "2026-10-23"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-04-02",
+  "item": "SB-5002",
+  "qty": 224,
+  "allocated": 33,
+  "lot": "L261104-18",
+  "inDate": "2026-11-23"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-03-03",
+  "item": "WP-5003",
+  "qty": 61,
+  "allocated": 6,
+  "lot": "L260911-09",
+  "inDate": "2026-09-18"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-03-02",
+  "item": "EM-5004",
+  "qty": 158,
+  "allocated": 0,
+  "lot": "L260905-16",
+  "inDate": "2026-10-18"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-03-02",
+  "item": "EM-5004",
+  "qty": 48,
+  "allocated": 0,
+  "lot": "L261105-16",
+  "inDate": "2026-10-02"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-06-04",
+  "item": "GK-5005",
+  "qty": 119,
+  "allocated": 0,
+  "lot": "L261112-11",
+  "inDate": "2026-11-05"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-02-03",
+  "item": "TS-5006",
+  "qty": 254,
+  "allocated": 0,
+  "lot": "L260922-04",
+  "inDate": "2026-11-04"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-01-03",
+  "item": "RD-6001",
+  "qty": 11,
+  "allocated": 0,
+  "lot": "L261010-02",
+  "inDate": "2026-10-08"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-05-04",
+  "item": "CL-6002",
+  "qty": 45,
+  "allocated": 0,
+  "lot": "L260903-03",
+  "inDate": "2026-09-14"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-01-04",
+  "item": "CL-6002",
+  "qty": 31,
+  "allocated": 0,
+  "lot": "L261016-20",
+  "inDate": "2026-11-11"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-01-01",
+  "item": "RH-6003",
+  "qty": 190,
+  "allocated": 28,
+  "lot": "L260919-11",
+  "inDate": "2026-10-30"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-06-04",
+  "item": "CF-6004",
+  "qty": 53,
+  "allocated": 2,
+  "lot": "L260926-03",
+  "inDate": "2026-09-01"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-04-04",
+  "item": "CF-6004",
+  "qty": 11,
+  "allocated": 0,
+  "lot": "L261120-14",
+  "inDate": "2026-10-12"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-06-02",
+  "item": "EO-7001",
+  "qty": 529,
+  "allocated": 79,
+  "lot": "L261109-10",
+  "inDate": "2026-10-09"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-03-04",
+  "item": "EO-7001",
+  "qty": 354,
+  "allocated": 53,
+  "lot": "L260905-09",
+  "inDate": "2026-09-05"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-02-02",
+  "item": "EO-7002",
+  "qty": 545,
+  "allocated": 54,
+  "lot": "L261013-12",
+  "inDate": "2026-10-08"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-04-01",
+  "item": "AT-7003",
+  "qty": 202,
+  "allocated": 20,
+  "lot": "L261007-18",
+  "inDate": "2026-09-25"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-05-02",
+  "item": "AT-7003",
+  "qty": 135,
+  "allocated": 0,
+  "lot": "L261102-14",
+  "inDate": "2026-09-18"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-02-03",
+  "item": "WF-7004",
+  "qty": 1033,
+  "allocated": 0,
+  "lot": "L261025-08",
+  "inDate": "2026-09-27"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-05-01",
+  "item": "WF-7004",
+  "qty": 690,
+  "allocated": 69,
+  "lot": "L260922-18",
+  "inDate": "2026-09-19"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-04-01",
+  "item": "PS-7005",
+  "qty": 125,
+  "allocated": 0,
+  "lot": "L260923-09",
+  "inDate": "2026-11-05"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-03-03",
+  "item": "PS-7005",
+  "qty": 84,
+  "allocated": 12,
+  "lot": "L261005-13",
+  "inDate": "2026-10-02"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-04-02",
+  "item": "GR-7006",
+  "qty": 120,
+  "allocated": 0,
+  "lot": "L260903-13",
+  "inDate": "2026-11-22"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "E",
+  "location": "E-01-02",
+  "item": "GR-7006",
+  "qty": 81,
+  "allocated": 12,
+  "lot": "L261013-15",
+  "inDate": "2026-08-30"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-04-02",
+  "item": "WB-8001",
+  "qty": 147,
+  "allocated": 14,
+  "lot": "L260927-09",
+  "inDate": "2026-10-29"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-04-03",
+  "item": "WB-8001",
+  "qty": 93,
+  "allocated": 0,
+  "lot": "L261001-01",
+  "inDate": "2026-09-30"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-02-03",
+  "item": "WB-8002",
+  "qty": 194,
+  "allocated": 19,
+  "lot": "L261121-17",
+  "inDate": "2026-09-02"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-02-01",
+  "item": "WB-8002",
+  "qty": 130,
+  "allocated": 13,
+  "lot": "L260911-09",
+  "inDate": "2026-11-23"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-01-01",
+  "item": "RW-8003",
+  "qty": 112,
+  "allocated": 11,
+  "lot": "L260924-13",
+  "inDate": "2026-09-19"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-06-04",
+  "item": "RW-8003",
+  "qty": 75,
+  "allocated": 0,
+  "lot": "L261018-05",
+  "inDate": "2026-10-11"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-02-01",
+  "item": "FS-8004",
+  "qty": 108,
+  "allocated": 0,
+  "lot": "L260904-04",
+  "inDate": "2026-11-01"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-04-02",
+  "item": "FS-8004",
+  "qty": 72,
+  "allocated": 7,
+  "lot": "L261107-17",
+  "inDate": "2026-10-07"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-01-03",
+  "item": "CB-8005",
+  "qty": 271,
+  "allocated": 0,
+  "lot": "L261018-05",
+  "inDate": "2026-10-09"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "B",
+  "location": "B-04-01",
+  "item": "CB-8005",
+  "qty": 182,
+  "allocated": 0,
+  "lot": "L261003-12",
+  "inDate": "2026-10-07"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-03-04",
+  "item": "TR-9001",
+  "qty": 285,
+  "allocated": 0,
+  "lot": "L260831-14",
+  "inDate": "2026-11-23"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-01-02",
+  "item": "TR-9002",
+  "qty": 121,
+  "allocated": 0,
+  "lot": "L260921-15",
+  "inDate": "2026-09-25"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-05-02",
+  "item": "TR-9002",
+  "qty": 81,
+  "allocated": 4,
+  "lot": "L261003-04",
+  "inDate": "2026-09-16"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-03-01",
+  "item": "TR-9003",
+  "qty": 36,
+  "allocated": 3,
+  "lot": "L260915-15",
+  "inDate": "2026-09-05"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-04-02",
+  "item": "TV-9004",
+  "qty": 895,
+  "allocated": 0,
+  "lot": "L261026-08",
+  "inDate": "2026-10-28"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-05-02",
+  "item": "TV-9004",
+  "qty": 598,
+  "allocated": 0,
+  "lot": "L261106-01",
+  "inDate": "2026-09-23"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-02-02",
+  "item": "WN-9005",
+  "qty": 760,
+  "allocated": 76,
+  "lot": "L261104-16",
+  "inDate": "2026-10-19"
+ },
+ {
+  "center": "IC2",
+  "warehouse": "D",
+  "location": "D-03-02",
+  "item": "WN-9005",
+  "qty": 508,
+  "allocated": 25,
+  "lot": "L260901-09",
+  "inDate": "2026-09-02"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-04-04",
+  "item": "SA-5007",
+  "qty": 60,
+  "allocated": 6,
+  "lot": "L261123-16",
+  "inDate": "2026-09-13"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-01-03",
+  "item": "CV-5008",
+  "qty": 30,
+  "allocated": 4,
+  "lot": "L261014-08",
+  "inDate": "2026-09-16"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "C",
+  "location": "C-05-01",
+  "item": "CV-5008",
+  "qty": 20,
+  "allocated": 1,
+  "lot": "L261110-02",
+  "inDate": "2026-09-16"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-04-03",
+  "item": "BJ-5009",
+  "qty": 76,
+  "allocated": 7,
+  "lot": "L261105-12",
+  "inDate": "2026-09-10"
+ },
+ {
+  "center": "PT1",
+  "warehouse": "A",
+  "location": "A-01-02",
+  "item": "BJ-5009",
+  "qty": 52,
+  "allocated": 7,
+  "lot": "L260904-18",
+  "inDate": "2026-09-25"
+ }
+]

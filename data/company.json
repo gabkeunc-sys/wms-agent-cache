@@ -1,0 +1,10 @@
+{
+ "name": "갑코딩",
+ "system": "통합물류관리시스템",
+ "systemCode": "WMS",
+ "version": "3.0.0",
+ "baseDate": "2026-11-28",
+ "address": "경기도 평택시 포승읍 물류단지로 100",
+ "tel": "031-000-1000",
+ "logo": "assets/logo.png"
+}

@@ -1,0 +1,56 @@
+// 에이전트 LLM 워커: Qwen3.5-0.8B를 브라우저에서 실행하고, 질의 명세의 빈칸을 도구 호출로 채운다.
+import { AutoTokenizer, AutoModelForCausalLM, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
+import { toolsFor, messagesFor, parse, clean } from './llm-core.js';
+
+const BASE = new URL('../../', import.meta.url).href;
+const MODEL_ID = 'onnx-community/Qwen3.5-0.8B-Text-ONNX';
+env.backends.onnx.wasm.wasmPaths = BASE + 'vendor/tjs/';
+env.allowLocalModels = false;
+
+let tok = null, model = null, eos = [];
+
+// WebGPU + 4비트 양자화 모델. f16 연산을 지원하는 GPU는 q4f16(약 470MB), 그 밖에는 q4(약 550MB)
+// WASM 실행기는 이 모델의 양자화 임베딩 연산(GatherBlockQuantized)을 지원하지 않으므로 WebGPU가 필수다.
+async function pickDevice() {
+  const a = navigator.gpu ? await navigator.gpu.requestAdapter() : null;
+  if (!a) throw new Error('이 브라우저에서 WebGPU를 사용할 수 없습니다 (규칙 모드로 동작)');
+  return { device: 'webgpu', dtype: a.features.has('shader-f16') ? 'q4f16' : 'q4' };
+}
+
+async function init(opt) {
+  const t0 = performance.now();
+  if (opt.host) { env.remoteHost = opt.host; env.remotePathTemplate = '{model}/'; }
+  const pick = opt.device ? { device: opt.device, dtype: opt.dtype } : await pickDevice();
+  const files = {};
+  const progress_callback = p => {
+    if (p.status === 'progress' && p.total) {
+      files[p.file] = [p.loaded, p.total];
+      const done = Object.values(files).reduce((s, f) => s + f[0], 0), total = Object.values(files).reduce((s, f) => s + f[1], 0);
+      postMessage({ type: 'progress', done, total });
+    }
+  };
+  tok = await AutoTokenizer.from_pretrained(MODEL_ID, { progress_callback });
+  model = await AutoModelForCausalLM.from_pretrained(MODEL_ID, { device: pick.device, dtype: pick.dtype, progress_callback });
+  eos = [tok.convert_tokens_to_ids('<|im_end|>'), tok.convert_tokens_to_ids('</tool_call>')].filter(x => x != null);
+  postMessage({ type: 'ready', device: pick.device, dtype: pick.dtype, ms: Math.round(performance.now() - t0) });
+}
+
+async function fill({ id, question, cond, today, need }) {
+  const t0 = performance.now();
+  const text = tok.apply_chat_template(messagesFor(question, cond, today), { tools: toolsFor(need), tokenize: false, add_generation_prompt: true, enable_thinking: false });
+  const inputs = tok(text);
+  const out = await model.generate({ ...inputs, max_new_tokens: 80, do_sample: false, eos_token_id: eos });
+  const n = out.dims[1] - inputs.input_ids.dims[1];
+  const raw = tok.batch_decode(out.slice(null, [inputs.input_ids.dims[1], null]), { skip_special_tokens: false })[0];
+  postMessage({ type: 'filled', id, args: clean(parse(raw), need), raw, tokens: n, ms: Math.round(performance.now() - t0) });
+}
+
+onmessage = async e => {
+  const m = e.data;
+  try {
+    if (m.type === 'init') await init(m);
+    if (m.type === 'fill') await fill(m);
+  } catch (err) {
+    postMessage({ type: 'error', id: m.id, message: String(err && err.message || err) });
+  }
+};

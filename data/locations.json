@@ -1,0 +1,1202 @@
+[
+ {
+  "code": "A-01-01",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 1,
+  "level": 1,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-01-02",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 1,
+  "level": 2,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-01-03",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 1,
+  "level": 3,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-01-04",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 1,
+  "level": 4,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-02-01",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 2,
+  "level": 1,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-02-02",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 2,
+  "level": 2,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-02-03",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 2,
+  "level": 3,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-02-04",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 2,
+  "level": 4,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-03-01",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 3,
+  "level": 1,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-03-02",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 3,
+  "level": 2,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-03-03",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 3,
+  "level": 3,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-03-04",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 3,
+  "level": 4,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-04-01",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 4,
+  "level": 1,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-04-02",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 4,
+  "level": 2,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-04-03",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 4,
+  "level": 3,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-04-04",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 4,
+  "level": 4,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-05-01",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 5,
+  "level": 1,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-05-02",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 5,
+  "level": 2,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-05-03",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 5,
+  "level": 3,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-05-04",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 5,
+  "level": 4,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-06-01",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 6,
+  "level": 1,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-06-02",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 6,
+  "level": 2,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-06-03",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 6,
+  "level": 3,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "A-06-04",
+  "center": "PT1",
+  "warehouse": "A",
+  "rack": 6,
+  "level": 4,
+  "type": "랙",
+  "capacity": 600,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-01-01",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 1,
+  "level": 1,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-01-02",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 1,
+  "level": 2,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-01-03",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 1,
+  "level": 3,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-01-04",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 1,
+  "level": 4,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-02-01",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 2,
+  "level": 1,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-02-02",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 2,
+  "level": 2,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-02-03",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 2,
+  "level": 3,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-02-04",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 2,
+  "level": 4,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-03-01",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 3,
+  "level": 1,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-03-02",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 3,
+  "level": 2,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-03-03",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 3,
+  "level": 3,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-03-04",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 3,
+  "level": 4,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-04-01",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 4,
+  "level": 1,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-04-02",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 4,
+  "level": 2,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-04-03",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 4,
+  "level": 3,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-04-04",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 4,
+  "level": 4,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-05-01",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 5,
+  "level": 1,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-05-02",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 5,
+  "level": 2,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-05-03",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 5,
+  "level": 3,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-05-04",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 5,
+  "level": 4,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-06-01",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 6,
+  "level": 1,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-06-02",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 6,
+  "level": 2,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-06-03",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 6,
+  "level": 3,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "B-06-04",
+  "center": "PT1",
+  "warehouse": "B",
+  "rack": 6,
+  "level": 4,
+  "type": "선반",
+  "capacity": 1500,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-01-01",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 1,
+  "level": 1,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-01-02",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 1,
+  "level": 2,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-01-03",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 1,
+  "level": 3,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-01-04",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 1,
+  "level": 4,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-02-01",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 2,
+  "level": 1,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-02-02",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 2,
+  "level": 2,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-02-03",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 2,
+  "level": 3,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-02-04",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 2,
+  "level": 4,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-03-01",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 3,
+  "level": 1,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-03-02",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 3,
+  "level": 2,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-03-03",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 3,
+  "level": 3,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-03-04",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 3,
+  "level": 4,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-04-01",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 4,
+  "level": 1,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-04-02",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 4,
+  "level": 2,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-04-03",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 4,
+  "level": 3,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-04-04",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 4,
+  "level": 4,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-05-01",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 5,
+  "level": 1,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-05-02",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 5,
+  "level": 2,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-05-03",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 5,
+  "level": 3,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-05-04",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 5,
+  "level": 4,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-06-01",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 6,
+  "level": 1,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-06-02",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 6,
+  "level": 2,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-06-03",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 6,
+  "level": 3,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "C-06-04",
+  "center": "PT1",
+  "warehouse": "C",
+  "rack": 6,
+  "level": 4,
+  "type": "중량랙",
+  "capacity": 120,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-01-01",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 1,
+  "level": 1,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-01-02",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 1,
+  "level": 2,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-01-03",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 1,
+  "level": 3,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-01-04",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 1,
+  "level": 4,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-02-01",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 2,
+  "level": 1,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-02-02",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 2,
+  "level": 2,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-02-03",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 2,
+  "level": 3,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-02-04",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 2,
+  "level": 4,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-03-01",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 3,
+  "level": 1,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-03-02",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 3,
+  "level": 2,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-03-03",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 3,
+  "level": 3,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-03-04",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 3,
+  "level": 4,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-04-01",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 4,
+  "level": 1,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-04-02",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 4,
+  "level": 2,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-04-03",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 4,
+  "level": 3,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-04-04",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 4,
+  "level": 4,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-05-01",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 5,
+  "level": 1,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-05-02",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 5,
+  "level": 2,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-05-03",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 5,
+  "level": 3,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-05-04",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 5,
+  "level": 4,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-06-01",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 6,
+  "level": 1,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-06-02",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 6,
+  "level": 2,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-06-03",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 6,
+  "level": 3,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "D-06-04",
+  "center": "IC2",
+  "warehouse": "D",
+  "rack": 6,
+  "level": 4,
+  "type": "랙",
+  "capacity": 400,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-01-01",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 1,
+  "level": 1,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-01-02",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 1,
+  "level": 2,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-01-03",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 1,
+  "level": 3,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-01-04",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 1,
+  "level": 4,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-02-01",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 2,
+  "level": 1,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-02-02",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 2,
+  "level": 2,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-02-03",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 2,
+  "level": 3,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-02-04",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 2,
+  "level": 4,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-03-01",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 3,
+  "level": 1,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-03-02",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 3,
+  "level": 2,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-03-03",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 3,
+  "level": 3,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-03-04",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 3,
+  "level": 4,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-04-01",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 4,
+  "level": 1,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-04-02",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 4,
+  "level": 2,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-04-03",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 4,
+  "level": 3,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-04-04",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 4,
+  "level": 4,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-05-01",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 5,
+  "level": 1,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-05-02",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 5,
+  "level": 2,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-05-03",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 5,
+  "level": 3,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-05-04",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 5,
+  "level": 4,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-06-01",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 6,
+  "level": 1,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-06-02",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 6,
+  "level": 2,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-06-03",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 6,
+  "level": 3,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ },
+ {
+  "code": "E-06-04",
+  "center": "IC2",
+  "warehouse": "E",
+  "rack": 6,
+  "level": 4,
+  "type": "방폭 선반",
+  "capacity": 800,
+  "useYn": "Y"
+ }
+]

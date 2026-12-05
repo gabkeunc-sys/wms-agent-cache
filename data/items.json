@@ -1,0 +1,784 @@
+[
+ {
+  "code": "BP-1001",
+  "name": "브레이크패드 전륜",
+  "category": "제동",
+  "spec": "세단 공용",
+  "unit": "SET",
+  "price": 38000,
+  "safetyStock": 300,
+  "vendor": "V001",
+  "aliases": [
+   "브레이크패드",
+   "브레이크 패드",
+   "전륜 패드",
+   "앞 패드"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "BP-1002",
+  "name": "브레이크패드 후륜",
+  "category": "제동",
+  "spec": "세단 공용",
+  "unit": "SET",
+  "price": 34000,
+  "safetyStock": 200,
+  "vendor": "V001",
+  "aliases": [
+   "후륜 패드",
+   "뒤 패드"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "BD-1003",
+  "name": "브레이크디스크",
+  "category": "제동",
+  "spec": "280mm",
+  "unit": "EA",
+  "price": 62000,
+  "safetyStock": 80,
+  "vendor": "V006",
+  "aliases": [
+   "브레이크디스크",
+   "디스크",
+   "로터"
+  ],
+  "warehouse": "C",
+  "useYn": "Y"
+ },
+ {
+  "code": "BF-1004",
+  "name": "브레이크액 DOT4",
+  "category": "제동",
+  "spec": "1L",
+  "unit": "EA",
+  "price": 12000,
+  "safetyStock": 150,
+  "vendor": "V006",
+  "aliases": [
+   "브레이크액",
+   "브레이크 오일"
+  ],
+  "warehouse": "E",
+  "useYn": "Y"
+ },
+ {
+  "code": "BS-1005",
+  "name": "브레이크슈",
+  "category": "제동",
+  "spec": "소형 SUV",
+  "unit": "SET",
+  "price": 41000,
+  "safetyStock": 60,
+  "vendor": "V006",
+  "aliases": [
+   "브레이크슈",
+   "라이닝"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "OF-2001",
+  "name": "오일필터",
+  "category": "필터",
+  "spec": "가솔린 공용",
+  "unit": "EA",
+  "price": 6500,
+  "safetyStock": 500,
+  "vendor": "V002",
+  "aliases": [
+   "오일필터",
+   "오일 필터"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "AF-2002",
+  "name": "에어필터",
+  "category": "필터",
+  "spec": "중형 세단",
+  "unit": "EA",
+  "price": 9800,
+  "safetyStock": 400,
+  "vendor": "V002",
+  "aliases": [
+   "에어필터",
+   "에어 필터",
+   "공기필터"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "CF-2003",
+  "name": "에어컨필터",
+  "category": "필터",
+  "spec": "활성탄",
+  "unit": "EA",
+  "price": 11000,
+  "safetyStock": 400,
+  "vendor": "V002",
+  "aliases": [
+   "에어컨필터",
+   "에어컨 필터",
+   "캐빈필터",
+   "항균필터"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "FF-2004",
+  "name": "연료필터",
+  "category": "필터",
+  "spec": "디젤",
+  "unit": "EA",
+  "price": 18500,
+  "safetyStock": 150,
+  "vendor": "V002",
+  "aliases": [
+   "연료필터",
+   "연료 필터"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "BT-3001",
+  "name": "배터리 60Ah",
+  "category": "전장",
+  "spec": "DIN60L",
+  "unit": "EA",
+  "price": 98000,
+  "safetyStock": 60,
+  "vendor": "V009",
+  "aliases": [
+   "배터리",
+   "밧데리",
+   "60Ah"
+  ],
+  "warehouse": "C",
+  "useYn": "Y"
+ },
+ {
+  "code": "BT-3002",
+  "name": "배터리 80Ah",
+  "category": "전장",
+  "spec": "DIN80L",
+  "unit": "EA",
+  "price": 126000,
+  "safetyStock": 40,
+  "vendor": "V009",
+  "aliases": [
+   "80Ah 배터리",
+   "대용량 배터리"
+  ],
+  "warehouse": "C",
+  "useYn": "Y"
+ },
+ {
+  "code": "SP-3003",
+  "name": "점화플러그",
+  "category": "전장",
+  "spec": "이리듐",
+  "unit": "EA",
+  "price": 14500,
+  "safetyStock": 800,
+  "vendor": "V003",
+  "aliases": [
+   "점화플러그",
+   "플러그",
+   "스파크플러그"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "IC-3004",
+  "name": "점화코일",
+  "category": "전장",
+  "spec": "가솔린 2.0",
+  "unit": "EA",
+  "price": 52000,
+  "safetyStock": 120,
+  "vendor": "V003",
+  "aliases": [
+   "점화코일",
+   "코일"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "AL-3005",
+  "name": "알터네이터",
+  "category": "전장",
+  "spec": "120A",
+  "unit": "EA",
+  "price": 238000,
+  "safetyStock": 20,
+  "vendor": "V003",
+  "aliases": [
+   "알터네이터",
+   "발전기"
+  ],
+  "warehouse": "C",
+  "useYn": "Y"
+ },
+ {
+  "code": "SM-3006",
+  "name": "스타트모터",
+  "category": "전장",
+  "spec": "1.4kW",
+  "unit": "EA",
+  "price": 196000,
+  "safetyStock": 20,
+  "vendor": "V003",
+  "aliases": [
+   "스타트모터",
+   "시동모터",
+   "스타터"
+  ],
+  "warehouse": "C",
+  "useYn": "Y"
+ },
+ {
+  "code": "HL-4001",
+  "name": "전조등 전구 H7",
+  "category": "조명",
+  "spec": "55W",
+  "unit": "EA",
+  "price": 8500,
+  "safetyStock": 300,
+  "vendor": "V008",
+  "aliases": [
+   "전조등",
+   "전조등 전구",
+   "헤드램프 전구",
+   "H7"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "HL-4002",
+  "name": "LED 전조등",
+  "category": "조명",
+  "spec": "H7 LED",
+  "unit": "SET",
+  "price": 64000,
+  "safetyStock": 80,
+  "vendor": "V008",
+  "aliases": [
+   "LED 전조등",
+   "LED 헤드램프"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "TL-4003",
+  "name": "후미등 전구",
+  "category": "조명",
+  "spec": "P21/5W",
+  "unit": "EA",
+  "price": 2500,
+  "safetyStock": 500,
+  "vendor": "V008",
+  "aliases": [
+   "후미등",
+   "미등 전구",
+   "브레이크등"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "FL-4004",
+  "name": "안개등 전구",
+  "category": "조명",
+  "spec": "H11",
+  "unit": "EA",
+  "price": 9500,
+  "safetyStock": 150,
+  "vendor": "V008",
+  "aliases": [
+   "안개등"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "TB-5001",
+  "name": "타이밍벨트",
+  "category": "엔진",
+  "spec": "2.0 가솔린",
+  "unit": "EA",
+  "price": 46000,
+  "safetyStock": 80,
+  "vendor": "V007",
+  "aliases": [
+   "타이밍벨트",
+   "타이밍 벨트"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "SB-5002",
+  "name": "구동벨트",
+  "category": "엔진",
+  "spec": "6PK",
+  "unit": "EA",
+  "price": 23000,
+  "safetyStock": 150,
+  "vendor": "V007",
+  "aliases": [
+   "구동벨트",
+   "팬벨트",
+   "겉벨트"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "WP-5003",
+  "name": "워터펌프",
+  "category": "엔진",
+  "spec": "2.0 가솔린",
+  "unit": "EA",
+  "price": 87000,
+  "safetyStock": 40,
+  "vendor": "V005",
+  "aliases": [
+   "워터펌프",
+   "물펌프"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "EM-5004",
+  "name": "엔진마운트",
+  "category": "엔진",
+  "spec": "중형 세단",
+  "unit": "EA",
+  "price": 72000,
+  "safetyStock": 50,
+  "vendor": "V005",
+  "aliases": [
+   "엔진마운트",
+   "미미"
+  ],
+  "warehouse": "C",
+  "useYn": "Y"
+ },
+ {
+  "code": "GK-5005",
+  "name": "헤드가스켓",
+  "category": "엔진",
+  "spec": "2.0 가솔린",
+  "unit": "EA",
+  "price": 33000,
+  "safetyStock": 60,
+  "vendor": "V005",
+  "aliases": [
+   "헤드가스켓",
+   "가스켓"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "TS-5006",
+  "name": "써모스탯",
+  "category": "냉각",
+  "spec": "82도",
+  "unit": "EA",
+  "price": 27000,
+  "safetyStock": 80,
+  "vendor": "V014",
+  "aliases": [
+   "써모스탯",
+   "서모스탯",
+   "온도조절기"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "RD-6001",
+  "name": "라디에이터",
+  "category": "냉각",
+  "spec": "중형 세단",
+  "unit": "EA",
+  "price": 168000,
+  "safetyStock": 20,
+  "vendor": "V014",
+  "aliases": [
+   "라디에이터"
+  ],
+  "warehouse": "C",
+  "useYn": "Y"
+ },
+ {
+  "code": "CL-6002",
+  "name": "냉각수 4L",
+  "category": "냉각",
+  "spec": "부동액 50%",
+  "unit": "EA",
+  "price": 15000,
+  "safetyStock": 200,
+  "vendor": "V014",
+  "aliases": [
+   "냉각수",
+   "부동액"
+  ],
+  "warehouse": "E",
+  "useYn": "Y"
+ },
+ {
+  "code": "RH-6003",
+  "name": "라디에이터 호스",
+  "category": "냉각",
+  "spec": "상부",
+  "unit": "EA",
+  "price": 19000,
+  "safetyStock": 100,
+  "vendor": "V014",
+  "aliases": [
+   "라디에이터 호스",
+   "냉각수 호스"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "CF-6004",
+  "name": "냉각팬 모터",
+  "category": "냉각",
+  "spec": "12V",
+  "unit": "EA",
+  "price": 112000,
+  "safetyStock": 20,
+  "vendor": "V014",
+  "aliases": [
+   "냉각팬",
+   "팬모터"
+  ],
+  "warehouse": "C",
+  "useYn": "Y"
+ },
+ {
+  "code": "EO-7001",
+  "name": "엔진오일 5W30",
+  "category": "오일·케미컬",
+  "spec": "4L",
+  "unit": "EA",
+  "price": 42000,
+  "safetyStock": 300,
+  "vendor": "V011",
+  "aliases": [
+   "엔진오일",
+   "엔진 오일",
+   "5W30"
+  ],
+  "warehouse": "E",
+  "useYn": "Y"
+ },
+ {
+  "code": "EO-7002",
+  "name": "엔진오일 0W20",
+  "category": "오일·케미컬",
+  "spec": "4L",
+  "unit": "EA",
+  "price": 48000,
+  "safetyStock": 200,
+  "vendor": "V011",
+  "aliases": [
+   "0W20",
+   "저점도 오일"
+  ],
+  "warehouse": "E",
+  "useYn": "Y"
+ },
+ {
+  "code": "AT-7003",
+  "name": "미션오일",
+  "category": "오일·케미컬",
+  "spec": "ATF 1L",
+  "unit": "EA",
+  "price": 13000,
+  "safetyStock": 200,
+  "vendor": "V011",
+  "aliases": [
+   "미션오일",
+   "ATF",
+   "변속기 오일"
+  ],
+  "warehouse": "E",
+  "useYn": "Y"
+ },
+ {
+  "code": "WF-7004",
+  "name": "워셔액",
+  "category": "오일·케미컬",
+  "spec": "2L",
+  "unit": "EA",
+  "price": 3500,
+  "safetyStock": 600,
+  "vendor": "V012",
+  "aliases": [
+   "워셔액"
+  ],
+  "warehouse": "E",
+  "useYn": "Y"
+ },
+ {
+  "code": "PS-7005",
+  "name": "파워스티어링 오일",
+  "category": "오일·케미컬",
+  "spec": "1L",
+  "unit": "EA",
+  "price": 9000,
+  "safetyStock": 100,
+  "vendor": "V012",
+  "aliases": [
+   "파워오일",
+   "스티어링 오일"
+  ],
+  "warehouse": "E",
+  "useYn": "Y"
+ },
+ {
+  "code": "GR-7006",
+  "name": "그리스",
+  "category": "오일·케미컬",
+  "spec": "400g",
+  "unit": "EA",
+  "price": 7000,
+  "safetyStock": 120,
+  "vendor": "V012",
+  "aliases": [
+   "그리스"
+  ],
+  "warehouse": "E",
+  "useYn": "Y"
+ },
+ {
+  "code": "WB-8001",
+  "name": "와이퍼 블레이드 600mm",
+  "category": "소모품",
+  "spec": "운전석",
+  "unit": "EA",
+  "price": 16000,
+  "safetyStock": 200,
+  "vendor": "V013",
+  "aliases": [
+   "와이퍼",
+   "와이퍼 블레이드",
+   "와이퍼블레이드"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "WB-8002",
+  "name": "와이퍼 블레이드 400mm",
+  "category": "소모품",
+  "spec": "조수석",
+  "unit": "EA",
+  "price": 13000,
+  "safetyStock": 200,
+  "vendor": "V013",
+  "aliases": [
+   "조수석 와이퍼",
+   "400 와이퍼"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "RW-8003",
+  "name": "리어 와이퍼",
+  "category": "소모품",
+  "spec": "300mm",
+  "unit": "EA",
+  "price": 11000,
+  "safetyStock": 80,
+  "vendor": "V013",
+  "aliases": [
+   "리어 와이퍼",
+   "뒷 와이퍼"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ },
+ {
+  "code": "FS-8004",
+  "name": "퓨즈 세트",
+  "category": "소모품",
+  "spec": "미니 120pcs",
+  "unit": "SET",
+  "price": 8000,
+  "safetyStock": 150,
+  "vendor": "V015",
+  "aliases": [
+   "퓨즈"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "CB-8005",
+  "name": "케이블타이",
+  "category": "소모품",
+  "spec": "200mm 100ea",
+  "unit": "PK",
+  "price": 3000,
+  "safetyStock": 300,
+  "vendor": "V015",
+  "aliases": [
+   "케이블타이",
+   "타이"
+  ],
+  "warehouse": "B",
+  "useYn": "Y"
+ },
+ {
+  "code": "TR-9001",
+  "name": "타이어 205/55R16",
+  "category": "타이어·휠",
+  "spec": "사계절",
+  "unit": "EA",
+  "price": 89000,
+  "safetyStock": 120,
+  "vendor": "V010",
+  "aliases": [
+   "타이어",
+   "205/55R16",
+   "16인치 타이어"
+  ],
+  "warehouse": "D",
+  "useYn": "Y"
+ },
+ {
+  "code": "TR-9002",
+  "name": "타이어 225/45R18",
+  "category": "타이어·휠",
+  "spec": "사계절",
+  "unit": "EA",
+  "price": 132000,
+  "safetyStock": 80,
+  "vendor": "V010",
+  "aliases": [
+   "225/45R18",
+   "18인치 타이어"
+  ],
+  "warehouse": "D",
+  "useYn": "Y"
+ },
+ {
+  "code": "TR-9003",
+  "name": "윈터타이어 205/55R16",
+  "category": "타이어·휠",
+  "spec": "스노우",
+  "unit": "EA",
+  "price": 104000,
+  "safetyStock": 100,
+  "vendor": "V010",
+  "aliases": [
+   "윈터타이어",
+   "스노우타이어",
+   "겨울 타이어"
+  ],
+  "warehouse": "D",
+  "useYn": "Y"
+ },
+ {
+  "code": "TV-9004",
+  "name": "타이어 공기밸브",
+  "category": "타이어·휠",
+  "spec": "TR414",
+  "unit": "EA",
+  "price": 900,
+  "safetyStock": 500,
+  "vendor": "V010",
+  "aliases": [
+   "공기밸브",
+   "밸브"
+  ],
+  "warehouse": "D",
+  "useYn": "Y"
+ },
+ {
+  "code": "WN-9005",
+  "name": "휠너트",
+  "category": "타이어·휠",
+  "spec": "M12",
+  "unit": "EA",
+  "price": 1200,
+  "safetyStock": 400,
+  "vendor": "V010",
+  "aliases": [
+   "휠너트",
+   "너트"
+  ],
+  "warehouse": "D",
+  "useYn": "Y"
+ },
+ {
+  "code": "SA-5007",
+  "name": "쇼크업소버 전륜",
+  "category": "엔진",
+  "spec": "중형 세단",
+  "unit": "EA",
+  "price": 94000,
+  "safetyStock": 40,
+  "vendor": "V005",
+  "aliases": [
+   "쇼바",
+   "쇼크업소버",
+   "댐퍼"
+  ],
+  "warehouse": "C",
+  "useYn": "Y"
+ },
+ {
+  "code": "CV-5008",
+  "name": "등속조인트",
+  "category": "엔진",
+  "spec": "중형 세단",
+  "unit": "EA",
+  "price": 118000,
+  "safetyStock": 30,
+  "vendor": "V005",
+  "aliases": [
+   "등속조인트",
+   "드라이브샤프트"
+  ],
+  "warehouse": "C",
+  "useYn": "Y"
+ },
+ {
+  "code": "BJ-5009",
+  "name": "볼조인트",
+  "category": "엔진",
+  "spec": "하부",
+  "unit": "EA",
+  "price": 26000,
+  "safetyStock": 60,
+  "vendor": "V005",
+  "aliases": [
+   "볼조인트"
+  ],
+  "warehouse": "A",
+  "useYn": "Y"
+ }
+]

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 · 갑코딩 통합물류관리시스템</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="login-bg">
+  <form class="login" id="f" autocomplete="off">
+    <img alt="" id="logo" style="width:56px;height:56px;display:none">
+    <div>
+      <h1>갑코딩</h1>
+      <p>통합물류관리시스템 WMS</p>
+    </div>
+    <label>사용자
+      <select id="uid"></select>
+    </label>
+    <label>비밀번호
+      <input id="pw" type="password" value="demo1234" autocomplete="current-password">
+    </label>
+    <button class="btn pri" type="submit">로그인</button>
+    <div class="note">데모 시스템입니다. 모든 회사·거래처·인물·수치는 가상 데이터이며, 비밀번호는 demo1234입니다. 처리한 내용은 이 브라우저에만 저장되고 날짜가 바뀌면 처음 상태로 돌아갑니다.</div>
+    <div id="err" style="color:#B03A2E;display:none"></div>
+  </form>
+</div>
+<script>
+(async () => {
+  const logo = document.getElementById('logo');
+  logo.onload = () => { logo.style.display = 'block'; };
+  const [co, users] = await Promise.all([fetch('data/company.json').then(r => r.json()), fetch('data/users.json').then(r => r.json())]);
+  if (co.logo) logo.src = co.logo;
+  const sel = document.getElementById('uid');
+  sel.innerHTML = users.map(u => '<option value="' + u.id + '">' + u.name + ' ' + u.title + ' · ' + u.dept + '</option>').join('');
+  document.getElementById('f').onsubmit = e => {
+    e.preventDefault();
+    if (document.getElementById('pw').value !== 'demo1234') {
+      const er = document.getElementById('err'); er.textContent = '비밀번호가 올바르지 않습니다.'; er.style.display = 'block'; return;
+    }
+    sessionStorage.setItem('gapcoding-wms:user', sel.value);
+    location.replace('index.html');
+  };
+})();
+</script>
+</body>
+</html>

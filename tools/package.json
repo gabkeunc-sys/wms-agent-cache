@@ -1,0 +1,17 @@
+{
+  "name": "gapcoding-wms-agent-tools",
+  "private": true,
+  "type": "module",
+  "description": "데모 데이터 생성, 의도 벡터 사전 계산, 판정·에이전트 측정 도구",
+  "scripts": {
+    "bank": "node build_bank.mjs",
+    "eval": "node nl_eval.mjs B",
+    "eval:gate": "node eval_gate.mjs",
+    "eval:llm": "node eval_llm.mjs B"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "@huggingface/transformers": "4.3.2",
+    "onnxruntime-node": "1.31.1"
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "model": "dragonkue/multilingual-e5-small-ko-v2",
+ "quantization": "int8 (dynamic, QUInt8)",
+ "dim": 384,
+ "parts": [
+  {
+   "file": "model.onnx.part0",
+   "size": 60000000
+  },
+  {
+   "file": "model.onnx.part1",
+   "size": 58049356
+  }
+ ]
+}

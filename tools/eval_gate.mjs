@@ -1,0 +1,10 @@
+import { isAnalytic } from '../js/agent/rules.js';
+import { A, B } from './eval_sets.mjs';
+import { QA, QB } from './agent_sets.mjs';
+const extra = ['입고가 제일 많았던 달은?', '출고 금액 합계 알려줘', '공급처 중에 납품을 가장 많이 한 곳', '이번 주 하루 평균 입고 건수', '배송이 가장 많이 늦은 지역'];
+const dq = QA.map(x => x[0]).concat(QB.map(x => x[0]), extra);
+const miss = dq.filter(q => !isAnalytic(q));
+console.log('데이터 질문 에이전트 연결', dq.length - miss.length + '/' + dq.length, miss);
+const cmds = A.concat(B).filter(x => x[1]);
+const hijack = cmds.filter(([q]) => isAnalytic(q));
+console.log('기존 명령 중 에이전트로 넘어가는 문장', hijack.length + '/' + cmds.length, hijack.map(x => x[0] + '(' + x[1] + ')'));
