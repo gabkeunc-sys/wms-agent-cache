@@ -150,13 +150,13 @@ Fig.~\ref{fig:flow} shows the query-processing flow.
 \node[box, right=of mask] (rule) {Rule layer fixes\\$t$, $f$ (and $o$, $k$)};
 \node[dec, right=of rule] (open) {Open slots\\$N(x)\neq\emptyset$?};
 \node[dec, below=7mm of open] (look) {Spec.\ cache lookup\\(cacheKey embedding)};
-\node[box, below left=7mm and 1mm of look, text width=44mm] (on) {\textbf{Online}\\Hit: answer now; cloud LLM\\revalidates in background (SWR)\\Miss: cloud LLM interprets, store};
-\node[box, below right=7mm and 1mm of look, text width=40mm] (off) {\textbf{Offline}\\Hit: use cached specification\\Grey zone or miss: hold\\(or local LLM / defaults)};
-\node[box, below=24mm of look, minimum width=100mm] (exec) {Query tool computes $Q(s,D_{\text{now}})$ on local data};
+\node[box, text width=48mm, minimum height=23mm, anchor=north] (on) at ($(look.south)+(-30mm,-9mm)$) {\textbf{Online}\\Hit: answer now; cloud LLM\\revalidates in background (SWR)\\Miss: cloud LLM interprets,\\and the result is stored};
+\node[box, text width=48mm, minimum height=23mm, anchor=north] (off) at ($(look.south)+(30mm,-9mm)$) {\textbf{Offline}\\Hit: use cached specification\\Grey zone or miss: hold\\(or local LLM / defaults)};
+\node[box, minimum width=108mm, anchor=north] (exec) at ($(look.south)+(0,-38mm)$) {Query tool computes $Q(s,D_{\text{now}})$ on local data};
 \node[box, below=5mm of exec] (ans) {Answer};
 \draw[arr] (q) -- (mask); \draw[arr] (mask) -- (rule); \draw[arr] (rule) -- (open);
 \draw[arr] (open) -- node[right]{yes} (look);
-\draw[arr] (look) -- (on.north); \draw[arr] (look) -- (off.north);
+\coordinate (split) at ($(look.south)+(0,-3.5mm)$); \draw[thick] (look.south) -- (split); \draw[arr] (split) -| (on.north); \draw[arr] (split) -| (off.north);
 \draw[arr] (on.south) -- (on.south |- exec.north);
 \draw[arr] (off.south) -- (off.south |- exec.north);
 \draw[arr] (open.east) -- node[above]{no} ($(off.east |- open.east)+(5mm,0)$) |- (exec.east);
