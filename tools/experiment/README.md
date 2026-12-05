@@ -5,7 +5,7 @@ cd tools && npm install && cd ..
 node tools/testsets/build.mjs          # 평가셋 (이미 저장소에 있음)
 node tools/experiment/run.mjs           # B1, B2, P1, P1d, P2 (약 30초, 인터넷 불필요)
 node tools/experiment/run.mjs --local   # + B3, P2L: Qwen3.5-0.8B 가중치가 models/ 또는 LLM_MODELS에 있어야 함
-node tools/experiment/run.mjs --cloud   # + UB: Claude 상한. ANTHROPIC_API_KEY 또는 `ant auth login` 필요
+node tools/experiment/run.mjs --cloud   # + UB: 클라우드 상한. OPENAI_API_KEY(또는 tools/cloud/.env.local)가 있으면 OpenAI gpt-6.2-astra, 없으면 Claude
 node tools/experiment/run.mjs --cloud-fill  # 로그로 캐시를 채울 때 정답 대신 실제 Claude 해석 사용
 ```
 

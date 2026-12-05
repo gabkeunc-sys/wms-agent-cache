@@ -1,7 +1,7 @@
 // 브라우저 앱용 클라우드 해석 엔드포인트: node tools/cloud/server.mjs [포트=8787]
 // 앱 주소에 ?cloud=http://localhost:8787 을 붙이면 agent.js가 POST {question, cond, need, today} → {args}로 호출한다.
 import http from 'node:http';
-import { askClaude, MODEL } from './claude.mjs';
+import { askCloud as askClaude, MODEL } from './index.mjs';
 const PORT = Number(process.argv[2]) || 8787;
 http.createServer(async (req, res) => {
   res.setHeader('access-control-allow-origin', '*');

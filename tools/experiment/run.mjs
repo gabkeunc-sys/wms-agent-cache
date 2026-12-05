@@ -87,7 +87,8 @@ function execGold(world, a, gold) {
 const sig = r => JSON.stringify([r.rows.map(x => [String(x.key), x.value]), r.spec.group_by === 'none' ? r.total : null]);
 
 // ── 캐시 채우기 ──
-const askCloud = USE_CLOUD || CLOUD_FILL ? (await import('../cloud/claude.mjs')).askClaude : null;
+const cloudMod = USE_CLOUD || CLOUD_FILL ? await import('../cloud/index.mjs') : null;
+const askCloud = cloudMod ? cloudMod.askCloud : null;
 const cloudMemo = new Map();
 async function cloudFill(text, a) {
   const k = text + '|' + a.need.join(',');
@@ -223,7 +224,7 @@ function mcnemar(a, b) {
 
 // ── 실행 ──
 fs.mkdirSync(OUT, { recursive: true });
-const results = { today: TODAY, tauHit: TAU_HIT, tauLow: TAU_LOW, cloud: USE_CLOUD, cloudFill: CLOUD_FILL, local: USE_LOCAL, days: {} };
+const results = { today: TODAY, tauHit: TAU_HIT, tauLow: TAU_LOW, cloud: USE_CLOUD, cloudModel: cloudMod ? cloudMod.PROVIDER + ':' + cloudMod.MODEL : null, cloudFill: CLOUD_FILL, local: USE_LOCAL, days: {} };
 const CONDS = ['B1', 'B2', 'P1', 'P1d', 'P2'].concat(USE_LOCAL ? ['B3', 'P2L'] : []).concat(USE_CLOUD ? ['UB'] : []);
 for (const D of DAYS) {
   const byCond = {};

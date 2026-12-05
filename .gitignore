@@ -1,3 +1,5 @@
 tools/node_modules
 llm-local/
 .DS_Store
+tools/cloud/.env.local
+.env*
