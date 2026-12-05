@@ -1,0 +1,4758 @@
+[
+ {
+  "text": "동명오토파츠가 이번 주 보내준 물량 다 합치면",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "vendor": "동명오토파츠"
+  },
+  "intent": "in_vendor_none_qty",
+  "template": 3,
+  "period": "이번 주",
+  "masked": "공급업체 가 날짜 보내준 물량 다 합치면",
+  "rule": {
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "최근 2주 우진전장 납품분 개수 총합",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "vendor": "우진전장"
+  },
+  "intent": "in_vendor_none_qty",
+  "template": 4,
+  "period": "최근 2주",
+  "masked": "최근 2주 공급업체 납품분 개수 총합",
+  "rule": {
+   "metric": "sum_qty",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "올해 한길로지스 운송 실적 건수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "carrier": "한길로지스"
+  },
+  "intent": "ship_carrier_none_count",
+  "template": 5,
+  "period": "올해",
+  "masked": "올해 운송사 운송 실적 건수",
+  "rule": {
+   "metric": "count",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "최근 2개월 어느 정비소가 돈 많이 썼는지 순서대로",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "customer",
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "intent": "out_customer_amount_rank",
+  "template": 3,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 어느 정비소가 돈 많이 썼는지 순서대로",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "올해 제일 늦게 갖다주는 택배사",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1,
+   "status": "지연"
+  },
+  "intent": "ship_carrier_late_max",
+  "template": 3,
+  "period": "올해",
+  "masked": "올해 제일 늦게 갖다주는 택배사",
+  "rule": {
+   "group_by": "carrier",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 입하 요일 분포",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 5,
+  "period": "이번 달",
+  "masked": "날짜 입하 요일 분포",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난달 한 달 단위로 입하 횟수 집계해줘",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "month",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_month_count",
+  "template": 4,
+  "period": "지난달",
+  "masked": "날짜 한 달 단위로 입하 횟수 집계해줘",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 대로운송 운송 실적 건수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "carrier": "대로운송"
+  },
+  "intent": "ship_carrier_none_count",
+  "template": 5,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 운송사 운송 실적 건수",
+  "rule": {
+   "metric": "count",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "늘봄카센터에서 최근 3개월 제일 많이 주문한 물건",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "늘봄카센터"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 3,
+  "period": "최근 3개월",
+  "masked": "거래처 에서 최근 수량 월 제일 많이 주문한 물건",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난달 제일 늦게 갖다주는 택배사",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1,
+   "status": "지연"
+  },
+  "intent": "ship_carrier_late_max",
+  "template": 3,
+  "period": "지난달",
+  "masked": "날짜 제일 늦게 갖다주는 택배사",
+  "rule": {
+   "group_by": "carrier",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 30일 새벽택배 운송 실적 건수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "carrier": "새벽택배"
+  },
+  "intent": "ship_carrier_none_count",
+  "template": 5,
+  "period": "최근 30일",
+  "masked": "날짜 운송사 운송 실적 건수",
+  "rule": {
+   "metric": "count",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "이번 달 운송 물량 바닥 찍은 날",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "asc",
+   "limit": 1
+  },
+  "intent": "ship_date_count_min",
+  "template": 4,
+  "period": "이번 달",
+  "masked": "날짜 운송 물량 바닥 찍은 날",
+  "rule": {
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "metric",
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "부품 군마다 보유 자산 가치",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "inv_category_amount",
+  "template": 4,
+  "period": null,
+  "masked": "부품 군마다 보유 자산 가치",
+  "rule": {
+   "group_by": "item",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "group_by"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "9월 매입처 기준으로 입고 횟수 집계",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_vendor_count",
+  "template": 5,
+  "period": "9월",
+  "masked": "9월 매입처 기준으로 입고 횟수 집계",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "지난주 판매액 총합",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_none_amount",
+  "template": 4,
+  "period": "지난주",
+  "masked": "날짜 판매액 총합",
+  "rule": {
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 주 매일 출하 몇 번 했는지 정리",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "date",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "out_date_count",
+  "template": 5,
+  "period": "이번 주",
+  "masked": "날짜 매일 출하 몇 번 했는지 정리",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 손님별 매출 랭킹",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "customer",
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "intent": "out_customer_amount_rank",
+  "template": 5,
+  "period": "이번 달",
+  "masked": "날짜 손님별 매출 랭킹",
+  "rule": {
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "10월 매달 몇 번씩 입고됐는지",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "month",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_month_count",
+  "template": 3,
+  "period": "10월",
+  "masked": "10월 매달 몇 번씩 입고됐는지",
+  "rule": {
+   "dataset": "inbound",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 월화수목금 입하 횟수 비교",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 3,
+  "period": "10월",
+  "masked": "10월 월화수목금 입하 횟수 비교",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 제일 바빴던 달이 언제야 출하 기준",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "month",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_month_count_max",
+  "template": 3,
+  "period": "최근 2주",
+  "masked": "최근 2주 제일 바빴던 달이 언제야 출하 기준",
+  "rule": {
+   "group_by": "month",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "9월 업체별로 몇 번씩 납품 들어왔는지 정리해줘",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_vendor_count",
+  "template": 3,
+  "period": "9월",
+  "masked": "9월 업체별로 몇 번씩 납품 들어왔는지 정리해줘",
+  "rule": {
+   "dataset": "inbound",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 3개월 부품 종류별 판매액",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_category_amount",
+  "template": 4,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 부품 종류별 판매액",
+  "rule": {
+   "group_by": "item",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "group_by"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "보유량 톱5 아이템",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 5
+  },
+  "intent": "inv_item_qty_top",
+  "template": 4,
+  "period": null,
+  "masked": "보유량 톱5 아이템",
+  "rule": {
+   "sort": "desc",
+   "limit": 5
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "9월 나가는 물건이 몰리는 요일",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 4,
+  "period": "9월",
+  "masked": "9월 나가는 물건이 몰리는 요일",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 매일 출하 몇 번 했는지 정리",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "date",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "out_date_count",
+  "template": 5,
+  "period": "최근 2주",
+  "masked": "최근 2주 매일 출하 몇 번 했는지 정리",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 세진필터한테 받은 것 중에 뭐가 제일 많아",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "vendor": "세진필터"
+  },
+  "intent": "in_item_qty_top_vendor",
+  "template": 5,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 공급업체 한테 받은 것 중에 뭐가 제일 많아",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "9월 요일마다 납품 들어온 횟수",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 4,
+  "period": "9월",
+  "masked": "9월 요일마다 납품 들어온 횟수",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 무슨 요일이 출하로 제일 바빠",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 3,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 무슨 요일이 출하로 제일 바빠",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "올해 매출 다 합치면 얼마",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_none_amount",
+  "template": 3,
+  "period": "올해",
+  "masked": "올해 매출 다 합치면 얼마",
+  "rule": {
+   "metric": "sum_amount",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "올해 매입 입고액 총액",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "in_none_amount",
+  "template": 4,
+  "period": "올해",
+  "masked": "올해 매입 입고액 총액",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 주 내보낸 횟수 최고였던 달",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "month",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_month_count_max",
+  "template": 4,
+  "period": "이번 주",
+  "masked": "날짜 내보낸 횟수 최고였던 달",
+  "rule": {
+   "dataset": "outbound",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "바른카센터에서 최근 3개월 제일 많이 주문한 물건",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "바른카센터"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 3,
+  "period": "최근 3개월",
+  "masked": "거래처 에서 최근 수량 월 제일 많이 주문한 물건",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 출하 피크 요일",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 5,
+  "period": "10월",
+  "masked": "10월 출하 피크 요일",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 3개월 무슨 요일이 출하로 제일 바빠",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 3,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 무슨 요일이 출하로 제일 바빠",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "창고에 쌓인 물건 값을 종류별로",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "inv_category_amount",
+  "template": 3,
+  "period": null,
+  "masked": "창고에 쌓인 물건 값을 종류별로",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 군별 매출 비교",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_category_amount",
+  "template": 5,
+  "period": "10월",
+  "masked": "10월 군별 매출 비교",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "지난주 손님별 매출 랭킹",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "customer",
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "intent": "out_customer_amount_rank",
+  "template": 5,
+  "period": "지난주",
+  "masked": "날짜 손님별 매출 랭킹",
+  "rule": {
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "지난달 많이 팔린 물건 베스트 5",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 5
+  },
+  "intent": "out_item_qty_top",
+  "template": 4,
+  "period": "지난달",
+  "masked": "날짜 많이 팔린 물건 베스트 5",
+  "rule": {
+   "dataset": "outbound",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 새벽택배 차로 나간 거 몇 번이야",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "carrier": "새벽택배"
+  },
+  "intent": "ship_carrier_none_count",
+  "template": 3,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 운송사 차로 나간 거 몇 번이야",
+  "rule": {
+   "dataset": "outbound",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "dataset"
+  ],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 약속 시간 자주 어긴 배송 업체 1위",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1,
+   "status": "지연"
+  },
+  "intent": "ship_carrier_late_max",
+  "template": 4,
+  "period": "10월",
+  "masked": "10월 약속 시간 자주 어긴 배송 업체 1위",
+  "rule": {
+   "dataset": "shipments",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 태양모터스 최다 구매 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "태양모터스"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 4,
+  "period": "10월",
+  "masked": "10월 거래처 최다 구매 아이템",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 주 입하분 금액 전부 더하면",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "in_none_amount",
+  "template": 5,
+  "period": "이번 주",
+  "masked": "날짜 입하분 금액 전부 더하면",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "지난달 제일 바빴던 달이 언제야 출하 기준",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "month",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_month_count_max",
+  "template": 3,
+  "period": "지난달",
+  "masked": "날짜 제일 바빴던 달이 언제야 출하 기준",
+  "rule": {
+   "group_by": "month",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 제일 잘 나간 부품 3가지",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3
+  },
+  "intent": "out_item_qty_top",
+  "template": 3,
+  "period": "10월",
+  "masked": "10월 제일 잘 나간 부품 3가지",
+  "rule": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 제동 필터 전장 이런 종류마다 매출",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_category_amount",
+  "template": 3,
+  "period": "최근 2주",
+  "masked": "최근 2주 제동 필터 전장 이런 종류마다 매출",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "올해 무슨 요일이 출하로 제일 바빠",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 3,
+  "period": "올해",
+  "masked": "올해 무슨 요일이 출하로 제일 바빠",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 매입처 기준으로 입고 횟수 집계",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_vendor_count",
+  "template": 5,
+  "period": "최근 2주",
+  "masked": "최근 2주 매입처 기준으로 입고 횟수 집계",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 한빛정비 최다 구매 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "한빛정비"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 4,
+  "period": "이번 달",
+  "masked": "날짜 거래처 최다 구매 아이템",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 우리카클리닉에 납품 나간 횟수 전체",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "customer": "우리카클리닉"
+  },
+  "intent": "out_customer_none_count",
+  "template": 5,
+  "period": "10월",
+  "masked": "10월 거래처 에 납품 나간 횟수 전체",
+  "rule": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 들어온 물건 값이 다 해서 얼마야",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "in_none_amount",
+  "template": 3,
+  "period": "최근 2주",
+  "masked": "최근 2주 들어온 물건 값이 다 해서 얼마야",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 LED 전조등 출하량",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "item": "LED 전조등"
+  },
+  "intent": "out_item_none_qty",
+  "template": 5,
+  "period": "이번 달",
+  "masked": "날짜 부품 출하량",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 입하분 금액 전부 더하면",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "in_none_amount",
+  "template": 5,
+  "period": "10월",
+  "masked": "10월 입하분 금액 전부 더하면",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "최근 2개월 미래벨트로부터 받은 게 모두 몇 개야",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "vendor": "미래벨트"
+  },
+  "intent": "in_vendor_none_qty",
+  "template": 5,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 공급업체 로부터 받은 게 모두 몇 개야",
+  "rule": {
+   "metric": "sum_qty",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "배달 최저였던 하루",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "asc",
+   "limit": 1
+  },
+  "intent": "ship_date_count_min",
+  "template": 5,
+  "period": null,
+  "masked": "배달 최저였던 하루",
+  "rule": {
+   "group_by": "date",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 출하 최다 월",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "month",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_month_count_max",
+  "template": 5,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 출하 최다 월",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "냉각팬 모터는 이번 달 다 해서 몇 개 팔렸어",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "item": "냉각팬 모터"
+  },
+  "intent": "out_item_none_qty",
+  "template": 4,
+  "period": "이번 달",
+  "masked": "부품 는 날짜 다 해서 몇 개 팔렸어",
+  "rule": {
+   "metric": "sum_qty",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "최근 30일 데일리 출하 횟수",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "date",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "out_date_count",
+  "template": 4,
+  "period": "최근 30일",
+  "masked": "날짜 데일리 출하 횟수",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 손님별 매출 랭킹",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "customer",
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "intent": "out_customer_amount_rank",
+  "template": 5,
+  "period": "10월",
+  "masked": "10월 손님별 매출 랭킹",
+  "rule": {
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "최근 30일 부품 종류별 판매액",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_category_amount",
+  "template": 4,
+  "period": "최근 30일",
+  "masked": "날짜 부품 종류별 판매액",
+  "rule": {
+   "group_by": "item",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "group_by"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "A동 B동 각각 물건 몇 개씩 있어",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "warehouse",
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "intent": "inv_warehouse_qty",
+  "template": 3,
+  "period": null,
+  "masked": "창고 창고 각각 물건 몇 개씩 있어",
+  "rule": {
+   "metric": "sum_qty",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "group_by"
+  ],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "최근 2주 하역이 제일 몰린 날이 언제야",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "in_date_count_max",
+  "template": 3,
+  "period": "최근 2주",
+  "masked": "최근 2주 하역이 제일 몰린 날이 언제야",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "종류별로 들고 있는 물건 금액",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "inv_category_amount",
+  "template": 5,
+  "period": null,
+  "masked": "종류별로 들고 있는 물건 금액",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "올해 한 달 단위로 입하 횟수 집계해줘",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "month",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_month_count",
+  "template": 4,
+  "period": "올해",
+  "masked": "올해 한 달 단위로 입하 횟수 집계해줘",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "9월 입하분 금액 전부 더하면",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "in_none_amount",
+  "template": 5,
+  "period": "9월",
+  "masked": "9월 입하분 금액 전부 더하면",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "최근 30일 물건을 제일 많이 대준 업체 10군데 뽑아줘",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 10
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 3,
+  "period": "최근 30일",
+  "masked": "날짜 물건을 제일 많이 대준 업체 10군데 뽑아줘",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난주 명성모터 앞으로 출하 횟수",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "customer": "명성모터"
+  },
+  "intent": "out_customer_none_count",
+  "template": 4,
+  "period": "지난주",
+  "masked": "날짜 거래처 앞으로 출하 횟수",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 팔아서 번 돈 전부",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_none_amount",
+  "template": 5,
+  "period": "최근 2주",
+  "masked": "최근 2주 팔아서 번 돈 전부",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난주 보람케미칼한테 받은 것 중에 뭐가 제일 많아",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "vendor": "보람케미칼"
+  },
+  "intent": "in_item_qty_top_vendor",
+  "template": 5,
+  "period": "지난주",
+  "masked": "날짜 공급업체 한테 받은 것 중에 뭐가 제일 많아",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 무슨 요일이 출하로 제일 바빠",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 3,
+  "period": "이번 달",
+  "masked": "날짜 무슨 요일이 출하로 제일 바빠",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 물건을 제일 많이 대준 업체 5군데 뽑아줘",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 5
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 3,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 물건을 제일 많이 대준 업체 5군데 뽑아줘",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 납입 물량 많은 매입처 톱5",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 5
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 5,
+  "period": "이번 달",
+  "masked": "날짜 납입 물량 많은 매입처 톱5",
+  "rule": {
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 5,
+   "group_by": "vendor"
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "다올모터스에서 10월 제일 많이 주문한 물건",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "다올모터스"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 3,
+  "period": "10월",
+  "masked": "거래처 에서 10월 제일 많이 주문한 물건",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난달 기사님 회사별 운송 횟수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "ship_carrier_count",
+  "template": 5,
+  "period": "지난달",
+  "masked": "날짜 기사님 회사별 운송 횟수",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 30일 새길자동차 앞으로 출하 횟수",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "customer": "새길자동차"
+  },
+  "intent": "out_customer_none_count",
+  "template": 4,
+  "period": "최근 30일",
+  "masked": "날짜 거래처 앞으로 출하 횟수",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 주 나가는 물건이 몰리는 요일",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 4,
+  "period": "이번 주",
+  "masked": "날짜 나가는 물건이 몰리는 요일",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 한결화학 납품 물량 최다 아이템",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "vendor": "한결화학"
+  },
+  "intent": "in_item_qty_top_vendor",
+  "template": 4,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 공급업체 납품 물량 최다 아이템",
+  "rule": {
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "10월 배달 최저였던 하루",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "asc",
+   "limit": 1
+  },
+  "intent": "ship_date_count_min",
+  "template": 5,
+  "period": "10월",
+  "masked": "10월 배달 최저였던 하루",
+  "rule": {
+   "group_by": "date",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 택배사별로 몇 건씩 실어 날랐는지",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "ship_carrier_count",
+  "template": 3,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 택배사별로 몇 건씩 실어 날랐는지",
+  "rule": {
+   "metric": "count",
+   "group_by": "carrier",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "최근 30일 차가 제일 한가했던 날",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "asc",
+   "limit": 1
+  },
+  "intent": "ship_date_count_min",
+  "template": 3,
+  "period": "최근 30일",
+  "masked": "날짜 차가 제일 한가했던 날",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 고객사 매출 순위",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "customer",
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "intent": "out_customer_amount_rank",
+  "template": 4,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 고객사 매출 순위",
+  "rule": {
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0,
+   "group_by": "customer"
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "9월 하루하루 몇 건씩 나갔는지",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "date",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "out_date_count",
+  "template": 3,
+  "period": "9월",
+  "masked": "9월 하루하루 몇 건씩 나갔는지",
+  "rule": {
+   "metric": "count",
+   "group_by": "date",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "올해 입고 횟수 월간 추이",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "month",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_month_count",
+  "template": 5,
+  "period": "올해",
+  "masked": "올해 입고 횟수 월간 추이",
+  "rule": {
+   "dataset": "inbound",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 태양모터스가 주로 사 가는 거 1위",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "태양모터스"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 5,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 거래처 가 주로 사 가는 거 1위",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 택배사별로 몇 건씩 실어 날랐는지",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "ship_carrier_count",
+  "template": 3,
+  "period": "10월",
+  "masked": "10월 택배사별로 몇 건씩 실어 날랐는지",
+  "rule": {
+   "metric": "count",
+   "group_by": "carrier",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "9월 무슨 요일이 출하로 제일 바빠",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 3,
+  "period": "9월",
+  "masked": "9월 무슨 요일이 출하로 제일 바빠",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "가장 많이 남아 있는 물건 3개",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3
+  },
+  "intent": "inv_item_qty_top",
+  "template": 5,
+  "period": null,
+  "masked": "가장 많이 남아 있는 물건 수량",
+  "rule": {
+   "sort": "desc",
+   "limit": 3
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 제동 필터 전장 이런 종류마다 매출",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_category_amount",
+  "template": 3,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 제동 필터 전장 이런 종류마다 매출",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "지난주 제일 바빴던 달이 언제야 출하 기준",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "month",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_month_count_max",
+  "template": 3,
+  "period": "지난주",
+  "masked": "날짜 제일 바빴던 달이 언제야 출하 기준",
+  "rule": {
+   "group_by": "month",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 들어온 물건 값이 다 해서 얼마야",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "in_none_amount",
+  "template": 3,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 들어온 물건 값이 다 해서 얼마야",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 나가는 물건이 몰리는 요일",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 4,
+  "period": "최근 2주",
+  "masked": "최근 2주 나가는 물건이 몰리는 요일",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "올해 판매량 톱3 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3
+  },
+  "intent": "out_item_qty_top",
+  "template": 5,
+  "period": "올해",
+  "masked": "올해 판매량 톱3 아이템",
+  "rule": {
+   "sort": "desc",
+   "limit": 3
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 주 많이 팔린 물건 베스트 10",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 10
+  },
+  "intent": "out_item_qty_top",
+  "template": 4,
+  "period": "이번 주",
+  "masked": "날짜 많이 팔린 물건 베스트 10",
+  "rule": {
+   "dataset": "outbound",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "창고에 제일 많이 쌓여 있는 부품 10가지",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 10
+  },
+  "intent": "inv_item_qty_top",
+  "template": 3,
+  "period": null,
+  "masked": "창고에 제일 많이 쌓여 있는 부품 10가지",
+  "rule": {
+   "sort": "desc",
+   "limit": 1,
+   "group_by": "item"
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 주 배달 최저였던 하루",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "asc",
+   "limit": 1
+  },
+  "intent": "ship_date_count_min",
+  "template": 5,
+  "period": "이번 주",
+  "masked": "날짜 배달 최저였던 하루",
+  "rule": {
+   "group_by": "date",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 3개월 판매량 톱10 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 10
+  },
+  "intent": "out_item_qty_top",
+  "template": 5,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 판매량 톱10 아이템",
+  "rule": {
+   "sort": "desc",
+   "limit": 10
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 한결화학한테 받은 것 중에 뭐가 제일 많아",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "vendor": "한결화학"
+  },
+  "intent": "in_item_qty_top_vendor",
+  "template": 5,
+  "period": "최근 2주",
+  "masked": "최근 2주 공급업체 한테 받은 것 중에 뭐가 제일 많아",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "요일마다 납품 들어온 횟수",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 4,
+  "period": null,
+  "masked": "요일마다 납품 들어온 횟수",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "지난주 어느 협력사에서 많이 받았는지 3위까지",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 4,
+  "period": "지난주",
+  "masked": "날짜 어느 협력사에서 많이 받았는지 3위까지",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "올해 매일 출하 몇 번 했는지 정리",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "date",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "out_date_count",
+  "template": 5,
+  "period": "올해",
+  "masked": "올해 매일 출하 몇 번 했는지 정리",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 납입 물량 많은 매입처 톱3",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 5,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 납입 물량 많은 매입처 톱3",
+  "rule": {
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3,
+   "group_by": "vendor"
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "창고에 제일 많이 쌓여 있는 부품 5가지",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 5
+  },
+  "intent": "inv_item_qty_top",
+  "template": 3,
+  "period": null,
+  "masked": "창고에 제일 많이 쌓여 있는 부품 5가지",
+  "rule": {
+   "sort": "desc",
+   "limit": 1,
+   "group_by": "item"
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 30일 운송 물량 바닥 찍은 날",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "asc",
+   "limit": 1
+  },
+  "intent": "ship_date_count_min",
+  "template": 4,
+  "period": "최근 30일",
+  "masked": "날짜 운송 물량 바닥 찍은 날",
+  "rule": {
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "metric",
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "이번 주 어느 협력사에서 많이 받았는지 3위까지",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 4,
+  "period": "이번 주",
+  "masked": "날짜 어느 협력사에서 많이 받았는지 3위까지",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 30일 어느 협력사에서 많이 받았는지 3위까지",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 4,
+  "period": "최근 30일",
+  "masked": "날짜 어느 협력사에서 많이 받았는지 3위까지",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난주 제동 필터 전장 이런 종류마다 매출",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_category_amount",
+  "template": 3,
+  "period": "지난주",
+  "masked": "날짜 제동 필터 전장 이런 종류마다 매출",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "이번 달 출하 피크 요일",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 5,
+  "period": "이번 달",
+  "masked": "날짜 출하 피크 요일",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 요일마다 납품 들어온 횟수",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 4,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 요일마다 납품 들어온 횟수",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 주 입하 요일 분포",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 5,
+  "period": "이번 주",
+  "masked": "날짜 입하 요일 분포",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "센터 동별 적치 수량",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "warehouse",
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "intent": "inv_warehouse_qty",
+  "template": 5,
+  "period": null,
+  "masked": "센터 동별 적치 수량",
+  "rule": {
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "지난주 태성브레이크 납품 물량 최다 아이템",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "vendor": "태성브레이크"
+  },
+  "intent": "in_item_qty_top_vendor",
+  "template": 4,
+  "period": "지난주",
+  "masked": "날짜 공급업체 납품 물량 최다 아이템",
+  "rule": {
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "이번 달 배송 업체별 운송 물량 건수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "ship_carrier_count",
+  "template": 4,
+  "period": "이번 달",
+  "masked": "날짜 배송 업체별 운송 물량 건수",
+  "rule": {
+   "dataset": "shipments",
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "metric"
+  ],
+  "need": [
+   "group_by"
+  ]
+ },
+ {
+  "text": "9월 출하 피크 요일",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 5,
+  "period": "9월",
+  "masked": "9월 출하 피크 요일",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "물건을 제일 많이 대준 업체 5군데 뽑아줘",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 5
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 3,
+  "period": null,
+  "masked": "물건을 제일 많이 대준 업체 5군데 뽑아줘",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "올해 배송 업체별 운송 물량 건수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "ship_carrier_count",
+  "template": 4,
+  "period": "올해",
+  "masked": "올해 배송 업체별 운송 물량 건수",
+  "rule": {
+   "dataset": "shipments",
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "metric"
+  ],
+  "need": [
+   "group_by"
+  ]
+ },
+ {
+  "text": "지난주 약속 시간 자주 어긴 배송 업체 1위",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1,
+   "status": "지연"
+  },
+  "intent": "ship_carrier_late_max",
+  "template": 4,
+  "period": "지난주",
+  "masked": "날짜 약속 시간 자주 어긴 배송 업체 1위",
+  "rule": {
+   "dataset": "shipments",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 한결화학 납품분 개수 총합",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "vendor": "한결화학"
+  },
+  "intent": "in_vendor_none_qty",
+  "template": 4,
+  "period": "이번 달",
+  "masked": "날짜 공급업체 납품분 개수 총합",
+  "rule": {
+   "metric": "sum_qty",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "내보낸 횟수 최고였던 달",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "month",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_month_count_max",
+  "template": 4,
+  "period": null,
+  "masked": "내보낸 횟수 최고였던 달",
+  "rule": {
+   "dataset": "outbound",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "배송 업체별 운송 물량 건수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "ship_carrier_count",
+  "template": 4,
+  "period": null,
+  "masked": "배송 업체별 운송 물량 건수",
+  "rule": {
+   "dataset": "shipments",
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "metric"
+  ],
+  "need": [
+   "group_by"
+  ]
+ },
+ {
+  "text": "최근 3개월 강변오토가 주로 사 가는 거 1위",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "강변오토"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 5,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 거래처 가 주로 사 가는 거 1위",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "9월 월화수목금 입하 횟수 비교",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 3,
+  "period": "9월",
+  "masked": "9월 월화수목금 입하 횟수 비교",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난달 제동 필터 전장 이런 종류마다 매출",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_category_amount",
+  "template": 3,
+  "period": "지난달",
+  "masked": "날짜 제동 필터 전장 이런 종류마다 매출",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "이번 주 제일 늦게 갖다주는 택배사",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1,
+   "status": "지연"
+  },
+  "intent": "ship_carrier_late_max",
+  "template": 3,
+  "period": "이번 주",
+  "masked": "날짜 제일 늦게 갖다주는 택배사",
+  "rule": {
+   "group_by": "carrier",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 협력사별 입하 횟수",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_vendor_count",
+  "template": 4,
+  "period": "최근 2주",
+  "masked": "최근 2주 협력사별 입하 횟수",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "들어온 물건 값이 다 해서 얼마야",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "in_none_amount",
+  "template": 3,
+  "period": null,
+  "masked": "들어온 물건 값이 다 해서 얼마야",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 판매량 톱3 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3
+  },
+  "intent": "out_item_qty_top",
+  "template": 5,
+  "period": "이번 달",
+  "masked": "날짜 판매량 톱3 아이템",
+  "rule": {
+   "sort": "desc",
+   "limit": 3
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난달 물건이 가장 많이 들어온 하루는",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "in_date_count_max",
+  "template": 4,
+  "period": "지난달",
+  "masked": "날짜 물건이 가장 많이 들어온 하루는",
+  "rule": {
+   "dataset": "inbound",
+   "sort": "desc",
+   "limit": 1,
+   "group_by": "date"
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 제일 잘 나간 부품 10가지",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 10
+  },
+  "intent": "out_item_qty_top",
+  "template": 3,
+  "period": "최근 2주",
+  "masked": "최근 2주 제일 잘 나간 부품 10가지",
+  "rule": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 어느 정비소가 돈 많이 썼는지 순서대로",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "customer",
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "intent": "out_customer_amount_rank",
+  "template": 3,
+  "period": "이번 달",
+  "masked": "날짜 어느 정비소가 돈 많이 썼는지 순서대로",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 30일 약속 시간 자주 어긴 배송 업체 1위",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1,
+   "status": "지연"
+  },
+  "intent": "ship_carrier_late_max",
+  "template": 4,
+  "period": "최근 30일",
+  "masked": "날짜 약속 시간 자주 어긴 배송 업체 1위",
+  "rule": {
+   "dataset": "shipments",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 점화플러그 판매 개수 총합",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "item": "점화플러그"
+  },
+  "intent": "out_item_none_qty",
+  "template": 3,
+  "period": "10월",
+  "masked": "10월 부품 판매 개수 총합",
+  "rule": {
+   "metric": "sum_qty",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "남산오토에서 이번 주 제일 많이 주문한 물건",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "남산오토"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 3,
+  "period": "이번 주",
+  "masked": "거래처 에서 날짜 제일 많이 주문한 물건",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 입하 피크였던 날짜",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "in_date_count_max",
+  "template": 5,
+  "period": "10월",
+  "masked": "10월 입하 피크였던 날짜",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 주 무슨 요일이 출하로 제일 바빠",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 3,
+  "period": "이번 주",
+  "masked": "날짜 무슨 요일이 출하로 제일 바빠",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 어느 협력사에서 많이 받았는지 3위까지",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 4,
+  "period": "10월",
+  "masked": "10월 어느 협력사에서 많이 받았는지 3위까지",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난주 우리카클리닉 앞으로 출하 횟수",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "customer": "우리카클리닉"
+  },
+  "intent": "out_customer_none_count",
+  "template": 4,
+  "period": "지난주",
+  "masked": "날짜 거래처 앞으로 출하 횟수",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 판매액 총합",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_none_amount",
+  "template": 4,
+  "period": "10월",
+  "masked": "10월 판매액 총합",
+  "rule": {
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "한마음카센터에서 최근 30일 제일 많이 주문한 물건",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "한마음카센터"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 3,
+  "period": "최근 30일",
+  "masked": "거래처 에서 날짜 제일 많이 주문한 물건",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "9월 매출 다 합치면 얼마",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_none_amount",
+  "template": 3,
+  "period": "9월",
+  "masked": "9월 매출 다 합치면 얼마",
+  "rule": {
+   "metric": "sum_amount",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "최근 3개월 배송 업체별 운송 물량 건수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "ship_carrier_count",
+  "template": 4,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 배송 업체별 운송 물량 건수",
+  "rule": {
+   "dataset": "shipments",
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "metric"
+  ],
+  "need": [
+   "group_by"
+  ]
+ },
+ {
+  "text": "지난달 업체별로 몇 번씩 납품 들어왔는지 정리해줘",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_vendor_count",
+  "template": 3,
+  "period": "지난달",
+  "masked": "날짜 업체별로 몇 번씩 납품 들어왔는지 정리해줘",
+  "rule": {
+   "dataset": "inbound",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 30일 택배사별로 몇 건씩 실어 날랐는지",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "ship_carrier_count",
+  "template": 3,
+  "period": "최근 30일",
+  "masked": "날짜 택배사별로 몇 건씩 실어 날랐는지",
+  "rule": {
+   "metric": "count",
+   "group_by": "carrier",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "지난주 차가 제일 한가했던 날",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "asc",
+   "limit": 1
+  },
+  "intent": "ship_date_count_min",
+  "template": 3,
+  "period": "지난주",
+  "masked": "날짜 차가 제일 한가했던 날",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 요일마다 납품 들어온 횟수",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 4,
+  "period": "이번 달",
+  "masked": "날짜 요일마다 납품 들어온 횟수",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "올해 판매량 톱5 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 5
+  },
+  "intent": "out_item_qty_top",
+  "template": 5,
+  "period": "올해",
+  "masked": "올해 판매량 톱5 아이템",
+  "rule": {
+   "sort": "desc",
+   "limit": 5
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "보람케미칼이 최근 3개월 주로 대준 물건 1위",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "vendor": "보람케미칼"
+  },
+  "intent": "in_item_qty_top_vendor",
+  "template": 3,
+  "period": "최근 3개월",
+  "masked": "공급업체 이 최근 수량 월 주로 대준 물건 1위",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 세진필터로부터 받은 게 모두 몇 개야",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "vendor": "세진필터"
+  },
+  "intent": "in_vendor_none_qty",
+  "template": 5,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 공급업체 로부터 받은 게 모두 몇 개야",
+  "rule": {
+   "metric": "sum_qty",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "기사님 회사별 운송 횟수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "ship_carrier_count",
+  "template": 5,
+  "period": null,
+  "masked": "기사님 회사별 운송 횟수",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 30일 협력사별 입하 횟수",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_vendor_count",
+  "template": 4,
+  "period": "최근 30일",
+  "masked": "날짜 협력사별 입하 횟수",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 3개월 손님별 매출 랭킹",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "customer",
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "intent": "out_customer_amount_rank",
+  "template": 5,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 손님별 매출 랭킹",
+  "rule": {
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "최근 3개월 출하 최다 월",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "month",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_month_count_max",
+  "template": 5,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 출하 최다 월",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 업체별로 몇 번씩 납품 들어왔는지 정리해줘",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_vendor_count",
+  "template": 3,
+  "period": "이번 달",
+  "masked": "날짜 업체별로 몇 번씩 납품 들어왔는지 정리해줘",
+  "rule": {
+   "dataset": "inbound",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 3개월 입하 요일 분포",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 5,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 입하 요일 분포",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 온누리정비 최다 구매 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "온누리정비"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 4,
+  "period": "10월",
+  "masked": "10월 거래처 최다 구매 아이템",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난주 판매량 톱10 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 10
+  },
+  "intent": "out_item_qty_top",
+  "template": 5,
+  "period": "지난주",
+  "masked": "날짜 판매량 톱10 아이템",
+  "rule": {
+   "sort": "desc",
+   "limit": 10
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난주 입하 요일 분포",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 5,
+  "period": "지난주",
+  "masked": "날짜 입하 요일 분포",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 배송 업체별 운송 물량 건수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "ship_carrier_count",
+  "template": 4,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 배송 업체별 운송 물량 건수",
+  "rule": {
+   "dataset": "shipments",
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "metric"
+  ],
+  "need": [
+   "group_by"
+  ]
+ },
+ {
+  "text": "지난주 운송 물량 바닥 찍은 날",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "asc",
+   "limit": 1
+  },
+  "intent": "ship_date_count_min",
+  "template": 4,
+  "period": "지난주",
+  "masked": "날짜 운송 물량 바닥 찍은 날",
+  "rule": {
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "metric",
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "지난달 해든오일로부터 받은 게 모두 몇 개야",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "vendor": "해든오일"
+  },
+  "intent": "in_vendor_none_qty",
+  "template": 5,
+  "period": "지난달",
+  "masked": "날짜 공급업체 로부터 받은 게 모두 몇 개야",
+  "rule": {
+   "metric": "sum_qty",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "올해 한빛정비 최다 구매 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "한빛정비"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 4,
+  "period": "올해",
+  "masked": "올해 거래처 최다 구매 아이템",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 온누리정비 최다 구매 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "온누리정비"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 4,
+  "period": "최근 2주",
+  "masked": "최근 2주 거래처 최다 구매 아이템",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 고객사 매출 순위",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "customer",
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0
+  },
+  "intent": "out_customer_amount_rank",
+  "template": 4,
+  "period": "최근 2주",
+  "masked": "최근 2주 고객사 매출 순위",
+  "rule": {
+   "metric": "sum_amount",
+   "sort": "desc",
+   "limit": 0,
+   "group_by": "customer"
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "우진전장이 10월 보내준 물량 다 합치면",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "vendor": "우진전장"
+  },
+  "intent": "in_vendor_none_qty",
+  "template": 3,
+  "period": "10월",
+  "masked": "공급업체 이 10월 보내준 물량 다 합치면",
+  "rule": {
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "9월 운송 물량 바닥 찍은 날",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "asc",
+   "limit": 1
+  },
+  "intent": "ship_date_count_min",
+  "template": 4,
+  "period": "9월",
+  "masked": "9월 운송 물량 바닥 찍은 날",
+  "rule": {
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "metric",
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "지난주 물건을 제일 많이 대준 업체 10군데 뽑아줘",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 10
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 3,
+  "period": "지난주",
+  "masked": "날짜 물건을 제일 많이 대준 업체 10군데 뽑아줘",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 3개월 요일마다 납품 들어온 횟수",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 4,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 요일마다 납품 들어온 횟수",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "지난달 정우타이어로부터 받은 게 모두 몇 개야",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "vendor": "정우타이어"
+  },
+  "intent": "in_vendor_none_qty",
+  "template": 5,
+  "period": "지난달",
+  "masked": "날짜 공급업체 로부터 받은 게 모두 몇 개야",
+  "rule": {
+   "metric": "sum_qty",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "최근 3개월 군별 매출 비교",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_category_amount",
+  "template": 5,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 군별 매출 비교",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "올해 어느 협력사에서 많이 받았는지 5위까지",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 5
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 4,
+  "period": "올해",
+  "masked": "올해 어느 협력사에서 많이 받았는지 5위까지",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "올해 제일 잘 나간 부품 10가지",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 10
+  },
+  "intent": "out_item_qty_top",
+  "template": 3,
+  "period": "올해",
+  "masked": "올해 제일 잘 나간 부품 10가지",
+  "rule": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "9월 매일 출하 몇 번 했는지 정리",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "date",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "out_date_count",
+  "template": 5,
+  "period": "9월",
+  "masked": "9월 매일 출하 몇 번 했는지 정리",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 30일 일신고무한테 받은 것 중에 뭐가 제일 많아",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "vendor": "일신고무"
+  },
+  "intent": "in_item_qty_top_vendor",
+  "template": 5,
+  "period": "최근 30일",
+  "masked": "날짜 공급업체 한테 받은 것 중에 뭐가 제일 많아",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 판매액 총합",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_none_amount",
+  "template": 4,
+  "period": "이번 달",
+  "masked": "날짜 판매액 총합",
+  "rule": {
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난달 입고 횟수 월간 추이",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "month",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_month_count",
+  "template": 5,
+  "period": "지난달",
+  "masked": "날짜 입고 횟수 월간 추이",
+  "rule": {
+   "dataset": "inbound",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 달 매달 몇 번씩 입고됐는지",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "month",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_month_count",
+  "template": 3,
+  "period": "이번 달",
+  "masked": "날짜 매달 몇 번씩 입고됐는지",
+  "rule": {
+   "dataset": "inbound",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 30일 매입처 기준으로 입고 횟수 집계",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_vendor_count",
+  "template": 5,
+  "period": "최근 30일",
+  "masked": "날짜 매입처 기준으로 입고 횟수 집계",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "대로운송이 최근 2주 실어간 횟수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "carrier": "대로운송"
+  },
+  "intent": "ship_carrier_none_count",
+  "template": 4,
+  "period": "최근 2주",
+  "masked": "운송사 이 최근 2주 실어간 횟수",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "가장 많이 남아 있는 물건 10개",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 10
+  },
+  "intent": "inv_item_qty_top",
+  "template": 5,
+  "period": null,
+  "masked": "가장 많이 남아 있는 물건 수량",
+  "rule": {
+   "sort": "desc",
+   "limit": 10
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 3개월 업체별로 몇 번씩 납품 들어왔는지 정리해줘",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_vendor_count",
+  "template": 3,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 업체별로 몇 번씩 납품 들어왔는지 정리해줘",
+  "rule": {
+   "dataset": "inbound",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 3개월 일신고무한테 받은 것 중에 뭐가 제일 많아",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "vendor": "일신고무"
+  },
+  "intent": "in_item_qty_top_vendor",
+  "template": 5,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 공급업체 한테 받은 것 중에 뭐가 제일 많아",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 3개월 늘봄카센터 최다 구매 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "늘봄카센터"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 4,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 거래처 최다 구매 아이템",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "다온산업이 10월 보내준 물량 다 합치면",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "vendor": "다온산업"
+  },
+  "intent": "in_vendor_none_qty",
+  "template": 3,
+  "period": "10월",
+  "masked": "공급업체 이 10월 보내준 물량 다 합치면",
+  "rule": {
+   "metric": "sum_qty",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "10월 요일마다 납품 들어온 횟수",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 4,
+  "period": "10월",
+  "masked": "10월 요일마다 납품 들어온 횟수",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "9월 브레이크패드 전륜 판매 개수 총합",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "none",
+   "metric": "sum_qty",
+   "limit": 0,
+   "item": "브레이크패드 전륜"
+  },
+  "intent": "out_item_none_qty",
+  "template": 3,
+  "period": "9월",
+  "masked": "9월 부품 판매 개수 총합",
+  "rule": {
+   "metric": "sum_qty",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "10월 하늘정비 최다 구매 아이템",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "customer": "하늘정비"
+  },
+  "intent": "out_item_qty_top_customer",
+  "template": 4,
+  "period": "10월",
+  "masked": "10월 거래처 최다 구매 아이템",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 나가는 물건이 몰리는 요일",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "out_weekday_count_max",
+  "template": 4,
+  "period": "10월",
+  "masked": "10월 나가는 물건이 몰리는 요일",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "9월 납입 물량 많은 매입처 톱3",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 5,
+  "period": "9월",
+  "masked": "9월 납입 물량 많은 매입처 톱3",
+  "rule": {
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 3,
+   "group_by": "vendor"
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset"
+  ]
+ },
+ {
+  "text": "최근 2주 대로운송 운송 실적 건수",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "carrier": "대로운송"
+  },
+  "intent": "ship_carrier_none_count",
+  "template": 5,
+  "period": "최근 2주",
+  "masked": "최근 2주 운송사 운송 실적 건수",
+  "rule": {
+   "metric": "count",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "올해 약속 시간 자주 어긴 배송 업체 1위",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1,
+   "status": "지연"
+  },
+  "intent": "ship_carrier_late_max",
+  "template": 4,
+  "period": "올해",
+  "masked": "올해 약속 시간 자주 어긴 배송 업체 1위",
+  "rule": {
+   "dataset": "shipments",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 입하 요일 분포",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "weekday",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_weekday_count",
+  "template": 5,
+  "period": "10월",
+  "masked": "10월 입하 요일 분포",
+  "rule": {
+   "group_by": "weekday",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2개월 제일 늦게 갖다주는 택배사",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "carrier",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1,
+   "status": "지연"
+  },
+  "intent": "ship_carrier_late_max",
+  "template": 3,
+  "period": "최근 2개월",
+  "masked": "최근 수량 월 제일 늦게 갖다주는 택배사",
+  "rule": {
+   "group_by": "carrier",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "metric"
+  ]
+ },
+ {
+  "text": "보유량 톱10 아이템",
+  "gold": {
+   "dataset": "inventory",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 10
+  },
+  "intent": "inv_item_qty_top",
+  "template": 4,
+  "period": null,
+  "masked": "보유량 톱10 아이템",
+  "rule": {
+   "sort": "desc",
+   "limit": 10
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "지난달 입하분 금액 전부 더하면",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "in_none_amount",
+  "template": 5,
+  "period": "지난달",
+  "masked": "날짜 입하분 금액 전부 더하면",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "올해 보람케미칼한테 받은 것 중에 뭐가 제일 많아",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "item",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 1,
+   "vendor": "보람케미칼"
+  },
+  "intent": "in_item_qty_top_vendor",
+  "template": 5,
+  "period": "올해",
+  "masked": "올해 공급업체 한테 받은 것 중에 뭐가 제일 많아",
+  "rule": {
+   "sort": "desc",
+   "limit": 1
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 군별 매출 비교",
+  "gold": {
+   "dataset": "outbound",
+   "group_by": "category",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "out_category_amount",
+  "template": 5,
+  "period": "최근 2주",
+  "masked": "최근 2주 군별 매출 비교",
+  "rule": {
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "dataset",
+   "group_by"
+  ]
+ },
+ {
+  "text": "10월 매입 입고액 총액",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "metric": "sum_amount",
+   "limit": 0
+  },
+  "intent": "in_none_amount",
+  "template": 4,
+  "period": "10월",
+  "masked": "10월 매입 입고액 총액",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "none",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 3개월 한길로지스 차로 나간 거 몇 번이야",
+  "gold": {
+   "dataset": "shipments",
+   "group_by": "none",
+   "metric": "count",
+   "limit": 0,
+   "carrier": "한길로지스"
+  },
+  "intent": "ship_carrier_none_count",
+  "template": 3,
+  "period": "최근 3개월",
+  "masked": "최근 수량 월 운송사 차로 나간 거 몇 번이야",
+  "rule": {
+   "dataset": "outbound",
+   "limit": 0
+  },
+  "rule_wrong": [
+   "dataset"
+  ],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "10월 어느 협력사에서 많이 받았는지 5위까지",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "sum_qty",
+   "sort": "desc",
+   "limit": 5
+  },
+  "intent": "in_vendor_qty_top",
+  "template": 4,
+  "period": "10월",
+  "masked": "10월 어느 협력사에서 많이 받았는지 5위까지",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "올해 매입처 기준으로 입고 횟수 집계",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_vendor_count",
+  "template": 5,
+  "period": "올해",
+  "masked": "올해 매입처 기준으로 입고 횟수 집계",
+  "rule": {
+   "dataset": "inbound",
+   "group_by": "vendor",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "metric"
+  ]
+ },
+ {
+  "text": "최근 2주 매달 몇 번씩 입고됐는지",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "month",
+   "metric": "count",
+   "limit": 0
+  },
+  "intent": "in_month_count",
+  "template": 3,
+  "period": "최근 2주",
+  "masked": "최근 2주 매달 몇 번씩 입고됐는지",
+  "rule": {
+   "dataset": "inbound",
+   "limit": 0
+  },
+  "rule_wrong": [],
+  "need": [
+   "group_by",
+   "metric"
+  ]
+ },
+ {
+  "text": "이번 주 하역이 제일 몰린 날이 언제야",
+  "gold": {
+   "dataset": "inbound",
+   "group_by": "date",
+   "metric": "count",
+   "sort": "desc",
+   "limit": 1
+  },
+  "intent": "in_date_count_max",
+  "template": 3,
+  "period": "이번 주",
+  "masked": "날짜 하역이 제일 몰린 날이 언제야",
+  "rule": {
+   "limit": 0
+  },
+  "rule_wrong": [
+   "limit"
+  ],
+  "need": [
+   "dataset",
+   "group_by",
+   "metric"
+  ]
+ }
+]

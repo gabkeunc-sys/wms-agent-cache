@@ -1,0 +1,39 @@
+{
+ "seed": 20261205,
+ "today": "2026-11-28",
+ "log": {
+  "n": 1500,
+  "needs_llm": 414,
+  "rule_wrong": 91,
+  "intents": 25,
+  "days": 30,
+  "per_day": 50,
+  "unique_texts": 850
+ },
+ "s1": {
+  "n": 150,
+  "needs_llm": 44,
+  "rule_wrong": 7,
+  "intents": 21
+ },
+ "s2": {
+  "n": 200,
+  "needs_llm": 200,
+  "rule_wrong": 80,
+  "intents": 25
+ },
+ "s3": {
+  "n": 150,
+  "needs_llm": 83,
+  "rule_wrong": 45,
+  "intents": 10
+ },
+ "s4": {
+  "n": 100,
+  "needs_llm": 52,
+  "rule_wrong": 15,
+  "intents": 25,
+  "new_name": 50,
+  "data_update": 50
+ }
+}

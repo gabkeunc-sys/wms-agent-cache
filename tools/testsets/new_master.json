@@ -1,0 +1,48 @@
+{
+ "vendors": [
+  {
+   "code": "V101",
+   "name": "새한정밀",
+   "type": "공급처",
+   "category": "엔진"
+  },
+  {
+   "code": "V102",
+   "name": "유성케미칼",
+   "type": "공급처",
+   "category": "오일·케미컬"
+  }
+ ],
+ "customers": [
+  {
+   "code": "C101",
+   "name": "희망모터스",
+   "type": "납품처"
+  },
+  {
+   "code": "C102",
+   "name": "세움카센터",
+   "type": "납품처"
+  }
+ ],
+ "items": [
+  {
+   "code": "EV-9001",
+   "name": "전기차 충전케이블",
+   "category": "전장",
+   "price": 210000
+  },
+  {
+   "code": "EV-9002",
+   "name": "고전압 퓨즈",
+   "category": "전장",
+   "price": 45000
+  }
+ ],
+ "carriers": [
+  {
+   "code": "T06",
+   "name": "번개로지텍"
+  }
+ ]
+}
