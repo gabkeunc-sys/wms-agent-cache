@@ -1,0 +1,25 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize, node distance=5mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt, fill=white},
+  dec/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt, fill=blue!6},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (q) {Question $x$};
+\node[box, right=of q] (mask) {Slot extraction\\and masking};
+\node[box, right=of mask] (rule) {Rule layer fixes\\$t$, $f$ (and $o$, $k$)};
+\node[dec, right=of rule] (open) {Open slots\\$N(x)\neq\emptyset$?};
+\node[dec, below=7mm of open] (look) {Spec.\ cache lookup\\(cacheKey embedding)};
+\node[box, below left=7mm and 1mm of look, text width=44mm] (on) {\textbf{Online}\\Hit: answer now; cloud LLM\\revalidates in background (SWR)\\Miss: cloud LLM interprets, store};
+\node[box, below right=7mm and 1mm of look, text width=40mm] (off) {\textbf{Offline}\\Hit: use cached specification\\Grey zone or miss: hold\\(or local LLM / defaults)};
+\node[box, below=24mm of look, minimum width=100mm] (exec) {Query tool computes $Q(s,D_{\text{now}})$ on local data};
+\node[box, below=5mm of exec] (ans) {Answer};
+\draw[arr] (q) -- (mask); \draw[arr] (mask) -- (rule); \draw[arr] (rule) -- (open);
+\draw[arr] (open) -- node[right]{yes} (look);
+\draw[arr] (look) -- (on.north); \draw[arr] (look) -- (off.north);
+\draw[arr] (on.south) -- (on.south |- exec.north);
+\draw[arr] (off.south) -- (off.south |- exec.north);
+\draw[arr] (open.east) -- node[above]{no} ($(off.east |- open.east)+(5mm,0)$) |- (exec.east);
+\draw[arr] (exec) -- (ans);
+\end{tikzpicture}
+\end{document}

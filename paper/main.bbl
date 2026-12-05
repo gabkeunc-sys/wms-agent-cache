@@ -1,0 +1,119 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Bang(2023)}]{gptcache}
+Bang F (2023) {GPTCache}: An open-source semantic cache for {LLM} applications
+  enabling faster answers and cost savings. In: Proceedings of the 3rd Workshop
+  for Natural Language Processing Open Source Software (NLP-OSS 2023).
+  Association for Computational Linguistics, Singapore, pp 212--218,
+  \doi{10.18653/v1/2023.nlposs-1.24}
+
+\bibitem[{Berant and Liang(2014)}]{berant2014}
+Berant J, Liang P (2014) Semantic parsing via paraphrasing. In: Proceedings of
+  the 52nd Annual Meeting of the Association for Computational Linguistics
+  (ACL), pp 1415--1425, \doi{10.3115/v1/P14-1133}
+
+\bibitem[{Bindschaedler(2026)}]{scolap}
+Bindschaedler L (2026) Semantic caching for {OLAP} via {LLM}-based query
+  canonicalization. In: Proceedings of the 28th International Workshop on
+  Design, Optimization, Languages and Analytical Processing of Big Data (DOLAP
+  2026), co-located with EDBT/ICDT 2026, arXiv:2602.19811
+
+\bibitem[{Brukau et~al(2026)Brukau, Rudolph, and Bhat}]{awstext2sql}
+Brukau Y, Rudolph M, Bhat V (2026) Reducing {Text2SQL} latency with
+  parameterized query templates. AWS Architecture Blog,
+  \url{https://aws.amazon.com/blogs/architecture/reducing-text2sql-latency-with-parameterized-query-templates/},
+  accessed 5 December 2026
+
+\bibitem[{Ding et~al(2024)Ding, Mallick, Wang, Sim, Mukherjee, R{\"u}hle,
+  Lakshmanan, and Awadallah}]{hybridllm}
+Ding D, Mallick A, Wang C, et~al (2024) Hybrid {LLM}: Cost-efficient and
+  quality-aware query routing. In: International Conference on Learning
+  Representations (ICLR)
+
+\bibitem[{Feretzakis and Papaspyridis(2026)}]{feretzakis}
+Feretzakis G, Papaspyridis A (2026) Trust mechanisms for offline generative
+  {AI} at the edge: A connectivity-regime framework and an empirical study on a
+  {Raspberry Pi} 5. arXiv preprint arXiv:2610.33732,
+  \doi{10.48550/arXiv.2610.33732}
+
+\bibitem[{Gill et~al(2025)Gill, Elidrisi, Kalapatapu, Ahmed, Anwar, and
+  Gulzar}]{meancache}
+Gill W, Elidrisi M, Kalapatapu P, et~al (2025) {MeanCache}: User-centric
+  semantic caching for {LLM} web services. In: 2025 IEEE International Parallel
+  and Distributed Processing Symposium (IPDPS),
+  \doi{10.1109/IPDPS64566.2025.00117}
+
+\bibitem[{Kleppmann et~al(2019)Kleppmann, Wiggins, van Hardenberg, and
+  McGranaghan}]{localfirst}
+Kleppmann M, Wiggins A, van Hardenberg P, et~al (2019) Local-first software:
+  You own your data, in spite of the cloud. In: Proceedings of the 2019 ACM
+  SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections
+  on Programming and Software (Onward!), pp 154--178,
+  \doi{10.1145/3359591.3359737}
+
+\bibitem[{Nottingham(2010)}]{rfc5861}
+Nottingham M (2010) {HTTP} cache-control extensions for stale content. RFC
+  5861, Internet Engineering Task Force, \doi{10.17487/RFC5861}
+
+\bibitem[{Ong et~al(2025)Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous, and
+  Stoica}]{routellm}
+Ong I, Almahairi A, Wu V, et~al (2025) {RouteLLM}: Learning to route {LLMs}
+  from preference data. In: International Conference on Learning
+  Representations (ICLR)
+
+\bibitem[{Schroeder et~al(2026)Schroeder, Desai, Cuadron, Chu, Liu, Zhao,
+  Krusche, Kemper, Stoica, Zaharia, and Gonzalez}]{vcache}
+Schroeder LG, Desai A, Cuadron A, et~al (2026) {vCache}: Verified semantic
+  prompt caching. In: International Conference on Learning Representations
+  (ICLR), arXiv:2502.03771
+
+\bibitem[{Singh et~al(2026)Singh, Wang, Attaluri, Chiam, and Zhu}]{krites}
+Singh AK, Wang H, Attaluri LNS, et~al (2026) Asynchronous verified semantic
+  caching for tiered {LLM} architectures. arXiv preprint arXiv:2602.13165,
+  \doi{10.48550/arXiv.2602.13165}
+
+\bibitem[{Singh(2026)}]{singhqsig}
+Singh H (2026) Semantic caching and intent-driven context optimization for
+  multi-agent natural language to code systems. arXiv preprint
+  arXiv:2601.11687, \doi{10.48550/arXiv.2601.11687}
+
+\bibitem[{{TanStack}(2026)}]{tanstack}
+{TanStack} (2026) {TanStack Query} documentation.
+  \url{https://tanstack.com/query}, accessed 5 December 2026
+
+\bibitem[{Wang et~al(2024)Wang, Yang, Huang, Yang, Majumder, and Wei}]{e5}
+Wang L, Yang N, Huang X, et~al (2024) Multilingual {E5} text embeddings: A
+  technical report. arXiv preprint arXiv:2402.05672,
+  \doi{10.48550/arXiv.2402.05672}
+
+\bibitem[{Wang et~al(2026)Wang, Xu, Zhang, Cui, Wei, Chen, Li, Chen, and
+  Shou}]{redparrot}
+Wang T, Xu Y, Zhang J, et~al (2026) {RedParrot}: Accelerating {NL}-to-{DSL} for
+  business analytics via query semantic caching. arXiv preprint
+  arXiv:2604.22758, \doi{10.48550/arXiv.2604.22758}
+
+\bibitem[{Wang et~al(2015)Wang, Berant, and Liang}]{overnight}
+Wang Y, Berant J, Liang P (2015) Building a semantic parser overnight. In:
+  Proceedings of the 53rd Annual Meeting of the Association for Computational
+  Linguistics and the 7th International Joint Conference on Natural Language
+  Processing (ACL-IJCNLP), pp 1332--1342, \doi{10.3115/v1/P15-1129}
+
+\bibitem[{Yu et~al(2018)Yu, Zhang, Yang, Yasunaga, Wang, Li, Ma, Li, Yao,
+  Roman, Zhang, and Radev}]{spider}
+Yu T, Zhang R, Yang K, et~al (2018) Spider: A large-scale human-labeled dataset
+  for complex and cross-domain semantic parsing and text-to-{SQL} task. In:
+  Proceedings of the 2018 Conference on Empirical Methods in Natural Language
+  Processing (EMNLP), pp 3911--3921, \doi{10.18653/v1/D18-1425}
+
+\bibitem[{Zhang et~al(2025)Zhang, Wornow, Wan, and Olukotun}]{apc}
+Zhang Q, Wornow M, Wan G, et~al (2025) Agentic plan caching: Test-time memory
+  for fast and cost-efficient {LLM} agents. In: Advances in Neural Information
+  Processing Systems (NeurIPS), arXiv:2506.14852
+
+\end{thebibliography}

@@ -1,0 +1,21 @@
+\documentclass[11pt]{letter}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.5cm]{geometry}\usepackage{url}
+\signature{Gabkeun Choi\\Independent Researcher, Republic of Korea\\gabkeun.choi@gmail.com}
+\address{Gabkeun Choi\\Independent Researcher\\Republic of Korea\\gabkeun.choi@gmail.com}
+\begin{document}
+\begin{letter}{Editor-in-Chief\\Cluster Computing\\Springer Nature}
+\opening{Dear Editor,}
+
+I am pleased to submit the manuscript entitled ``Offline-Resilient Natural Language Querying for Warehouse Management Systems: A Stale-While-Revalidate Query-Specification Cache for Cloud LLMs'' for consideration as an original research article in \emph{Cluster Computing}.
+
+Business systems increasingly rely on cloud-hosted large language models (LLMs) to translate natural-language questions into queries, which makes them fail when the edge site loses its connection to the cloud. The manuscript proposes an edge--cloud design that caches the executable query specification produced by the cloud LLM, rather than its answer, and recomputes every result on local data. Borrowing the stale-while-revalidate, invalidation and mutation-queue semantics of front-end server-state libraries, the design answers from the cache, revalidates in the background when connected, invalidates entries when master data change, and queues write commands offline for re-confirmation.
+
+In an outage simulation on a working warehouse management system with 600 test questions, the specification cache answered 48\% of questions offline with 92.0\% precision, compared with 27.3\% for a GPTCache-style answer cache, and answered 92\% of repeated questions correctly after a data update (answer cache: 38\%). We also report its limits honestly: unseen paraphrases are mostly held, and a rule layer upstream of the cache is the dominant error source.
+
+We believe the work fits the journal's interest in edge--cloud systems, resilience under network partitions and distributed AI services. All code, data, test sets, model weights and runtime libraries are publicly available at \url{https://github.com/gabkeunc-sys/wms-agent-cache} for full reproducibility.
+
+This manuscript is original, has not been published elsewhere and is not under consideration by another journal. The author declares no competing interests, and no funding was received for this work.
+
+\closing{Sincerely,}
+\end{letter}
+\end{document}

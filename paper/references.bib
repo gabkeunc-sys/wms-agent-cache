@@ -1,103 +1,140 @@
-% Draft bibliography -- entries to be verified and DOIs added before submission.
 @inproceedings{gptcache,
   author = {Bang, Fu},
   title = {{GPTCache}: An Open-Source Semantic Cache for {LLM} Applications Enabling Faster Answers and Cost Savings},
-  booktitle = {Proceedings of the 3rd Workshop for Natural Language Processing Open Source Software (NLP-OSS)},
-  year = {2023}
+  booktitle = {Proceedings of the 3rd Workshop for Natural Language Processing Open Source Software (NLP-OSS 2023)},
+  pages = {212--218},
+  publisher = {Association for Computational Linguistics},
+  address = {Singapore},
+  year = {2023},
+  doi = {10.18653/v1/2023.nlposs-1.24}
 }
 @inproceedings{meancache,
-  author = {Gill, Waris and others},
+  author = {Gill, Waris and Elidrisi, Mohamed and Kalapatapu, Pallavi and Ahmed, Ammar and Anwar, Ali and Gulzar, Muhammad Ali},
   title = {{MeanCache}: User-Centric Semantic Caching for {LLM} Web Services},
-  booktitle = {IEEE International Parallel and Distributed Processing Symposium (IPDPS)},
-  year = {2025}
+  booktitle = {2025 IEEE International Parallel and Distributed Processing Symposium (IPDPS)},
+  year = {2025},
+  doi = {10.1109/IPDPS64566.2025.00117}
 }
 @inproceedings{vcache,
-  author = {Schroeder, Luis Gaspar and others},
+  author = {Schroeder, Luis Gaspar and Desai, Aditya and Cuadron, Alejandro and Chu, Kyle and Liu, Shu and Zhao, Mark and Krusche, Stephan and Kemper, Alfons and Stoica, Ion and Zaharia, Matei and Gonzalez, Joseph E.},
   title = {{vCache}: Verified Semantic Prompt Caching},
   booktitle = {International Conference on Learning Representations (ICLR)},
-  year = {2026}
+  year = {2026},
+  note = {arXiv:2502.03771}
 }
 @misc{rfc5861,
   author = {Nottingham, Mark},
   title = {{HTTP} Cache-Control Extensions for Stale Content},
-  howpublished = {RFC 5861, IETF},
-  year = {2010}
+  howpublished = {RFC 5861, Internet Engineering Task Force},
+  year = {2010},
+  doi = {10.17487/RFC5861}
 }
 @inproceedings{scolap,
   author = {Bindschaedler, Laurent},
   title = {Semantic Caching for {OLAP} via {LLM}-Based Query Canonicalization},
-  booktitle = {International Workshop on Design, Optimization, Languages and Analytical Processing of Big Data (DOLAP)},
-  year = {2026}
+  booktitle = {Proceedings of the 28th International Workshop on Design, Optimization, Languages and Analytical Processing of Big Data (DOLAP 2026), co-located with EDBT/ICDT 2026},
+  series = {CEUR Workshop Proceedings},
+  volume = {4186},
+  year = {2026},
+  note = {arXiv:2602.19811}
 }
 @misc{krites,
-  author = {Singh and others},
+  author = {Singh, Asmit Kumar and Wang, Haozhe and Attaluri, Laxmi Naga Santosh and Chiam, Tak and Zhu, Weihua},
   title = {Asynchronous Verified Semantic Caching for Tiered {LLM} Architectures},
-  howpublished = {arXiv:2602.13165},
-  year = {2026}
+  howpublished = {arXiv preprint arXiv:2602.13165},
+  year = {2026},
+  doi = {10.48550/arXiv.2602.13165}
 }
-@misc{apc,
-  author = {Zhang and others},
-  title = {Agentic Plan Caching},
-  howpublished = {arXiv:2506.14852},
-  year = {2025}
+@inproceedings{apc,
+  author = {Zhang, Qizheng and Wornow, Michael and Wan, Gerry and Olukotun, Kunle},
+  title = {Agentic Plan Caching: Test-Time Memory for Fast and Cost-Efficient {LLM} Agents},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2025},
+  note = {arXiv:2506.14852}
 }
 @misc{awstext2sql,
-  author = {{Amazon Web Services}},
+  author = {Brukau, Yury and Rudolph, Matthias and Bhat, Vishwanath},
   title = {Reducing {Text2SQL} Latency with Parameterized Query Templates},
-  howpublished = {AWS Architecture Blog},
-  year = {2026}
+  howpublished = {AWS Architecture Blog, \url{https://aws.amazon.com/blogs/architecture/reducing-text2sql-latency-with-parameterized-query-templates/}},
+  year = {2026},
+  note = {Accessed 5 December 2026}
+}
+@misc{redparrot,
+  author = {Wang, Tong and Xu, Yongqin and Zhang, Jianfeng and Cui, Lingxi and Wei, Wenqing and Chen, Suzhou and Li, Huan and Chen, Ke and Shou, Lidan},
+  title = {{RedParrot}: Accelerating {NL}-to-{DSL} for Business Analytics via Query Semantic Caching},
+  howpublished = {arXiv preprint arXiv:2604.22758},
+  year = {2026},
+  doi = {10.48550/arXiv.2604.22758}
+}
+@misc{singhqsig,
+  author = {Singh, Harmohit},
+  title = {Semantic Caching and Intent-Driven Context Optimization for Multi-Agent Natural Language to Code Systems},
+  howpublished = {arXiv preprint arXiv:2601.11687},
+  year = {2026},
+  doi = {10.48550/arXiv.2601.11687}
 }
 @inproceedings{hybridllm,
-  author = {Ding, Dujian and others},
+  author = {Ding, Dujian and Mallick, Ankur and Wang, Chi and Sim, Robert and Mukherjee, Subhabrata and R{\"u}hle, Victor and Lakshmanan, Laks V. S. and Awadallah, Ahmed Hassan},
   title = {Hybrid {LLM}: Cost-Efficient and Quality-Aware Query Routing},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year = {2024}
 }
-@misc{routellm,
-  author = {Ong, Isaac and others},
-  title = {{RouteLLM}: Learning to Route {LLMs} with Preference Data},
-  howpublished = {arXiv:2406.18665},
-  year = {2024}
+@inproceedings{routellm,
+  author = {Ong, Isaac and Almahairi, Amjad and Wu, Vincent and Chiang, Wei-Lin and Wu, Tianhao and Gonzalez, Joseph E. and Kadous, M. Waleed and Stoica, Ion},
+  title = {{RouteLLM}: Learning to Route {LLMs} from Preference Data},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2025}
 }
 @misc{feretzakis,
-  author = {Feretzakis, Georgios and Papaspyridis, Konstantinos},
-  title = {Trust Mechanisms for Offline Generative {AI} at the Edge},
-  howpublished = {arXiv:2610.33732},
-  year = {2026}
+  author = {Feretzakis, Georgios and Papaspyridis, Alexandros},
+  title = {Trust Mechanisms for Offline Generative {AI} at the Edge: A Connectivity-Regime Framework and an Empirical Study on a {Raspberry Pi} 5},
+  howpublished = {arXiv preprint arXiv:2610.33732},
+  year = {2026},
+  doi = {10.48550/arXiv.2610.33732}
 }
 @inproceedings{berant2014,
   author = {Berant, Jonathan and Liang, Percy},
   title = {Semantic Parsing via Paraphrasing},
   booktitle = {Proceedings of the 52nd Annual Meeting of the Association for Computational Linguistics (ACL)},
-  year = {2014}
+  pages = {1415--1425},
+  year = {2014},
+  doi = {10.3115/v1/P14-1133}
 }
 @inproceedings{overnight,
   author = {Wang, Yushi and Berant, Jonathan and Liang, Percy},
   title = {Building a Semantic Parser Overnight},
-  booktitle = {Proceedings of the 53rd Annual Meeting of the Association for Computational Linguistics (ACL)},
-  year = {2015}
+  booktitle = {Proceedings of the 53rd Annual Meeting of the Association for Computational Linguistics and the 7th International Joint Conference on Natural Language Processing (ACL-IJCNLP)},
+  pages = {1332--1342},
+  year = {2015},
+  doi = {10.3115/v1/P15-1129}
 }
 @inproceedings{spider,
-  author = {Yu, Tao and others},
+  author = {Yu, Tao and Zhang, Rui and Yang, Kai and Yasunaga, Michihiro and Wang, Dongxu and Li, Zifan and Ma, James and Li, Irene and Yao, Qingning and Roman, Shanelle and Zhang, Zilin and Radev, Dragomir},
   title = {Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-{SQL} Task},
-  booktitle = {Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP)},
-  year = {2018}
+  booktitle = {Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages = {3911--3921},
+  year = {2018},
+  doi = {10.18653/v1/D18-1425}
 }
 @inproceedings{localfirst,
   author = {Kleppmann, Martin and Wiggins, Adam and van Hardenberg, Peter and McGranaghan, Mark},
   title = {Local-First Software: You Own Your Data, in Spite of the Cloud},
-  booktitle = {Proceedings of the ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software (Onward!)},
-  year = {2019}
+  booktitle = {Proceedings of the 2019 ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software (Onward!)},
+  pages = {154--178},
+  year = {2019},
+  doi = {10.1145/3359591.3359737}
 }
 @misc{tanstack,
   author = {{TanStack}},
   title = {{TanStack Query} Documentation},
   howpublished = {\url{https://tanstack.com/query}},
-  year = {2026}
+  year = {2026},
+  note = {Accessed 5 December 2026}
 }
 @misc{e5,
-  author = {Wang, Liang and others},
+  author = {Wang, Liang and Yang, Nan and Huang, Xiaolong and Yang, Linjun and Majumder, Rangan and Wei, Furu},
   title = {Multilingual {E5} Text Embeddings: A Technical Report},
-  howpublished = {arXiv:2402.05672},
-  year = {2024}
+  howpublished = {arXiv preprint arXiv:2402.05672},
+  year = {2024},
+  doi = {10.48550/arXiv.2402.05672}
 }
